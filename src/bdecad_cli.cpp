@@ -1,6 +1,7 @@
 #include "fovea_cortical.hpp"
 #include "asi_3sat_discovery.hpp"
 #include "brians_3sat_solver.hpp"
+#include "brians_nand_runtime.hpp"
 #include "spec_verifier_vm.hpp"
 #include "state_graph_agi.hpp"
 #include "cad_physics_sandbox.hpp"
@@ -8,7 +9,6 @@
 #include "ecosystem_bridge.hpp"
 #include <algorithm>
 #include <array>
-#include <cmath>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -19,14 +19,10 @@ namespace {
 
 using namespace bdecad::agsi;
 
-// Terminal 3D/4D CAD Viewport projecting regular tetrahedra onto a 48x20 ASCII canvas
 void render_cad_viewport(const CadAssembly4D& cad, uint16_t frame) {
-    constexpr int W = 48;
-    constexpr int H = 20;
+    constexpr int W = 48, H = 20;
     std::array<std::string, H> screen;
     for (int y = 0; y < H; ++y) screen[y] = std::string(W, ' ');
-
-    // Draw center-origin X/Y crosshair axes
     for (int x = 0; x < W; ++x) screen[H / 2][x] = '-';
     for (int y = 0; y < H; ++y) screen[y][W / 2] = '|';
     screen[H / 2][W / 2] = '+';
@@ -34,7 +30,6 @@ void render_cad_viewport(const CadAssembly4D& cad, uint16_t frame) {
     constexpr char shades[] = ".:-=+*#%@";
     for (const auto& tet : cad.tetras) {
         if (frame < tet.start_frame || frame > tet.end_frame) continue;
-        // Isometric 3D -> 2D projection
         const float px = (tet.tx - tet.tz * 0.45f);
         const float py = (tet.ty + tet.tz * 0.35f);
         const int sx = std::clamp(int((px + 1.0f) * 0.5f * (W - 1)), 0, W - 1);
@@ -50,78 +45,76 @@ void render_cad_viewport(const CadAssembly4D& cad, uint16_t frame) {
     std::cout << "+------------------------------------------------+\n";
 }
 
+std::string export_cad_json(const CadAssembly4D& cad) {
+    std::ostringstream out;
+    out << "{\"name\":\"" << cad.design_name << "\",\"frames\":" << cad.time_steps << ",\"tetras\":[";
+    for (size_t i = 0; i < cad.tetras.size(); ++i) {
+        const auto& t = cad.tetras[i];
+        if (i > 0) out << ",";
+        out << "{\"tx\":" << t.tx << ",\"ty\":" << t.ty << ",\"tz\":" << t.tz
+            << ",\"scale\":" << t.scale << ",\"r\":" << int(t.r) << ",\"g\":" << int(t.g)
+            << ",\"b\":" << int(t.b) << ",\"f0\":" << t.start_frame << ",\"f1\":" << t.end_frame << "}";
+    }
+    out << "]}";
+    return out.str();
+}
+
 void execute_prompt_pipeline(const std::string& prompt, CadAssembly4D& active_cad, uint16_t& cur_frame) {
     std::cout << "\n[AGSI Pilot] Processing prompt: \"" << prompt << "\"\n";
 
-    // Select domain specification based on prompt keywords
     SpecVerifierVM vm;
     RecursiveUtilitySynthesizer synth;
     std::string target_goal;
 
-    if (prompt.find("cook") != std::string::npos ||
-        prompt.find("bake") != std::string::npos ||
-        prompt.find("culinary") != std::string::npos ||
-        prompt.find("flavor") != std::string::npos) {
-        vm.load_latex_spec(
-            "\\hook{maillard_index} \\ge 85\n"
-            "\\hook{moisture_pct} \\ge 62\n"
-            "\\hook{temp_c} \\le 210\n"
-        );
+    if (prompt.find("cook") != std::string::npos || prompt.find("bake") != std::string::npos ||
+        prompt.find("culinary") != std::string::npos || prompt.find("flavor") != std::string::npos) {
+        vm.load_latex_spec("\\hook{maillard_index} \\ge 85\n\\hook{moisture_pct} \\ge 62\n\\hook{temp_c} \\le 210\n");
         synth.mark_available_base_resource("hydrated_dough");
         synth.mark_available_base_resource("cultured_butter");
-        synth.register_unit_process({
-            "lamination_fold", "culinary_arts",
-            {"hydrated_dough", "cultured_butter"}, "laminated_pastry",
-            {{"moisture_pct", 66.0}, {"maillard_index", 30.0}},
-            {{1, kConstTrueAddr, kConstTrueAddr, kFirstVarAddr, 0}}
-        });
-        synth.register_unit_process({
-            "convection_maillard_bake", "culinary_arts",
-            {"laminated_pastry"}, "golden_flaky_crust",
-            {{"maillard_index", 62.0}, {"temp_c", 195.0}},
-            {{1, kFirstVarAddr, kConstTrueAddr, kFirstVarAddr + 1, 0}}
-        });
+        synth.register_unit_process({"lamination_fold", "culinary_arts", {"hydrated_dough", "cultured_butter"},
+            "laminated_pastry", {{"moisture_pct", 66.0}, {"maillard_index", 30.0}},
+            {{1, kConstTrueAddr, kConstTrueAddr, kFirstVarAddr, 0}}});
+        synth.register_unit_process({"convection_maillard_bake", "culinary_arts", {"laminated_pastry"},
+            "golden_flaky_crust", {{"maillard_index", 62.0}, {"temp_c", 195.0}},
+            {{1, kFirstVarAddr, kConstTrueAddr, kFirstVarAddr + 1, 0}}});
         target_goal = "golden_flaky_crust";
     } else {
-        vm.load_latex_spec(
-            "\\hook{rpm} \\ge 600\n"
-            "\\hook{yield_mpa} \\ge 1450\n"
-            "\\hook{mass_kg} \\le 4.2\n"
-        );
+        vm.load_latex_spec("\\hook{rpm} \\ge 600\n\\hook{yield_mpa} \\ge 1450\n\\hook{mass_kg} \\le 4.2\n");
         synth.mark_available_base_resource("raw_titanium_powder");
         synth.mark_available_base_resource("raw_aluminum_powder");
         synth.mark_available_base_resource("pan_carbon_fiber");
-        synth.register_unit_process({
-            "vacuum_arc_alloying", "chemical_eng",
-            {"raw_titanium_powder", "raw_aluminum_powder"}, "gamma_tial_billet",
-            {{"yield_mpa", 1150.0}, {"mass_kg", -1.2}},
-            {{1, kConstTrueAddr, kConstTrueAddr, kFirstVarAddr, 0}}
-        });
-        synth.register_unit_process({
-            "autoclave_carbon_infusion", "materials_mfg",
-            {"gamma_tial_billet", "pan_carbon_fiber"}, "tial_carbon_composite",
-            {{"yield_mpa", 520.0}, {"rpm", 140.0}, {"mass_kg", -0.3}},
-            {{1, kFirstVarAddr, kConstTrueAddr, kFirstVarAddr + 1, 0}}
-        });
+        synth.register_unit_process({"vacuum_arc_alloying", "chemical_eng", {"raw_titanium_powder", "raw_aluminum_powder"},
+            "gamma_tial_billet", {{"yield_mpa", 1150.0}, {"mass_kg", -1.2}},
+            {{1, kConstTrueAddr, kConstTrueAddr, kFirstVarAddr, 0}}});
+        synth.register_unit_process({"autoclave_carbon_infusion", "materials_mfg", {"gamma_tial_billet", "pan_carbon_fiber"},
+            "tial_carbon_composite", {{"yield_mpa", 520.0}, {"rpm", 140.0}, {"mass_kg", -0.3}},
+            {{1, kFirstVarAddr, kConstTrueAddr, kFirstVarAddr + 1, 0}}});
         target_goal = "tial_carbon_composite";
     }
 
     auto plan = synth.synthesize_goal(target_goal, {{"rpm", 520.0}, {"mass_kg", 5.1}});
     std::cout << "  -> Synthesized " << plan.ordered_steps.size() << " unit-process steps -> '" << target_goal << "'\n";
 
-    // Run 3SAT discovery & compile to BriansArch 320-bit NAND packets
+    // Solve 3SAT & compile 320-bit BriansArch NAND verification netlist
     auto clauses = Hierarchical3SatBuilder::build_clauses({{1, 1, 0, 1}}, {{0, 1, 1, 0}});
     auto sat_res = Brians3SatSolver::solve(clauses, 4, 101);
-    std::cout << "  -> 3SAT Discovery: SAT (" << sat_res.compiled_nand_checker.size() << " BriansArch NAND packets)\n";
 
-    // Build 4D CAD representation & verify against LaTeX VM
+    // Execute compiled 320-bit NAND packets on live BriansArch tile runtime!
+    BriansNandRuntime nand_rt;
+    for (size_t i = 0; i < sat_res.assignment.size(); ++i) {
+        nand_rt.write_bit(kFirstVarAddr + i, sat_res.assignment[i]);
+    }
+    auto rt_stats = nand_rt.execute(sat_res.compiled_nand_checker);
+    std::cout << "  -> BriansArch Live NAND Execution: " << rt_stats.total_nands_fired << " gates fired in "
+              << rt_stats.wavefront_cycles << " wavefront cycles (peak width="
+              << rt_stats.peak_parallel_width << ")\n";
+
     active_cad = CadPhysicsSandbox::synthesize_from_sat(target_goal + "_cad", sat_res.assignment, 4);
     cur_frame = 0;
 
     auto rep = vm.verify_cad_hooks(plan.cumulative_hooks);
     std::cout << "  -> LaTeX VM Verification: " << rep.passed_count << "/" << rep.total_count
               << (rep.all_passed ? " PASSED [GOAL ACHIEVED]\n" : " PARTIAL\n");
-
     render_cad_viewport(active_cad, cur_frame);
 }
 
@@ -138,12 +131,7 @@ int main(int argc, char* argv[]) {
     }
 
     std::cout << "BDECAD Interactive AGSI Pilot & 4D CAD Viewport\n"
-              << "Commands:\n"
-              << "  prompt <your engineering/culinary/science goal>\n"
-              << "  render [frame]   - Render 4D regular tetrahedron viewport\n"
-              << "  step             - Advance 4D time frame\n"
-              << "  export <prefix>  - Save <prefix>.stl, <prefix>.step, and <prefix>.bdb\n"
-              << "  quit             - Exit CLI\n";
+              << "Commands: prompt <goal> | render [f] | step | export <prefix> | quit\n";
 
     std::string line;
     while (std::cout << "\nbdecad> " && std::getline(std::cin, line)) {
@@ -152,9 +140,8 @@ int main(int argc, char* argv[]) {
         std::string cmd;
         iss >> cmd;
 
-        if (cmd == "quit" || cmd == "exit") {
-            break;
-        } else if (cmd == "prompt") {
+        if (cmd == "quit" || cmd == "exit") break;
+        else if (cmd == "prompt") {
             std::string rest;
             std::getline(iss, rest);
             if (!rest.empty() && rest[0] == ' ') rest.erase(0, 1);
@@ -171,9 +158,9 @@ int main(int argc, char* argv[]) {
             iss >> prefix;
             std::ofstream(prefix + ".stl")  << CadPhysicsSandbox::export_stl(active_cad, cur_frame);
             std::ofstream(prefix + ".step") << CadPhysicsSandbox::export_step(active_cad);
+            std::ofstream(prefix + ".json") << export_cad_json(active_cad);
             uint64_t id = EcosystemBridge::persist_cad_to_briansdb(active_cad, prefix + ".bdb", 8);
-            std::cout << "Exported " << prefix << ".stl, " << prefix << ".step, and "
-                      << prefix << ".bdb (BriansDB id=" << id << ")\n";
+            std::cout << "Exported " << prefix << ".stl, .step, .json (for web/viewport.html), and .bdb (id=" << id << ")\n";
         } else {
             std::cout << "Unknown command. Try: prompt <goal>, render, step, export <name>, quit\n";
         }
