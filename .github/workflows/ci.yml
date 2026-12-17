@@ -1,4 +1,4 @@
-name: BDECAD AGSI Pilot Build & Verification
+name: BDECAD Cross-Repo AGSI Integration (BDECAD + BriansDB + SLAM)
 
 on:
   push:
@@ -7,16 +7,34 @@ on:
     branches: [ main, master ]
 
 jobs:
-  build-and-verify:
+  unified-agsi-build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout BDECAD into workspace/BDECAD
         uses: actions/checkout@v4
+        with:
+          path: BDECAD
 
-      - name: Configure & Build BDECAD AGSI Pilot
+      - name: Checkout sibling bcroner/BriansDB
+        uses: actions/checkout@v4
+        with:
+          repository: bcroner/BriansDB
+          path: BriansDB
+        continue-on-error: true
+
+      - name: Checkout sibling bcroner/SLAM
+        uses: actions/checkout@v4
+        with:
+          repository: bcroner/SLAM
+          path: SLAM
+        continue-on-error: true
+
+      - name: Configure & Build BDECAD Pilot + Interactive CAD CLI
         run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake -S BDECAD -B build -DCMAKE_BUILD_TYPE=Release
           cmake --build build --config Release
 
-      - name: Run Formal Spec VM & 3SAT Discovery Pilot
-        run: ./build/bdecad_pilot
+      - name: Run Automated AGSI Verification & CLI Smoke Test
+        run: |
+          ./build/bdecad_pilot
+          ./build/bdecad_cli --demo
