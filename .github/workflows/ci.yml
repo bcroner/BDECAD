@@ -1,0 +1,22 @@
+name: BDECAD AGSI Pilot Build & Verification
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure & Build BDECAD AGSI Pilot
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release
+
+      - name: Run Formal Spec VM & 3SAT Discovery Pilot
+        run: ./build/bdecad_pilot
