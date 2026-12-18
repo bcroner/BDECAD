@@ -1,0 +1,22 @@
+molecule,mass_number_1,mass_number_2,age_rank_1,age_rank_2,fundamental_cm-1,bond_length_pm,stiffness_N_per_m,note
+H2,1,1,1,1,4161.18,74.14,510.1,
+HF,1,19,1,9,3961.5,91.69,878.4,
+N2,14,14,7,7,2329.91,109.77,2238.9,
+CO,12,16,6,8,2143.21,112.82,1855.8,
+O2,16,16,8,8,1556.41,120.75,1141.8,
+F2,19,19,9,9,893.94,141.26,447.3,
+HCl,1,35,1,17,2886.03,127.46,477.1,
+Cl2,35,35,17,17,554.35,198.72,316.9,
+LiH,7,1,3,1,1359.72,159.56,95.3,
+NaH,23,1,11,1,1133.13,188.7,72.5,
+HBr,1,79,1,35,2558.94,141.44,381.0,fundamental from a journal snippet; r from NIST microwave table (1H81Br)
+Br2,80,80,35,35,323.16,228.11,246.1,"NIST WebBook row, columns read by position; mass 80 = natural mix"
+NaCl,23,35,11,17,361.15,236.08,106.7,values via page summarizer; spot-check
+KCl,39,35,19,17,278.4,266.67,84.2,"we, wexe low precision (webbook ref)"
+KBr,39,79,19,35,211.4,282.08,68.7,"we, wexe low precision (webbook ref)"
+MgO,24,16,12,8,775.01,174.82,339.7,
+SiO,28,16,14,8,1229.62,150.97,907.0,
+CS,12,32,6,16,1272.16,153.49,832.2,
+PN,31,14,15,7,1323.14,149.09,994.8,
+SO,32,16,16,8,1138.01,148.11,813.9,
+AlCl,27,35,13,17,477.59,213.02,204.8,
