@@ -21,5 +21,5 @@ res.append(check("rank product: leave-one-out miss below 1.5x", r1["loo"] < 1.5,
 res.append(check("Box-Cox variant: leave-one-out miss below 1.4x", r2["loo"] < 1.4, "%.2f lam=%s" % (r2["loo"], r2["lam"])))
 # 3. KNOWN MISMATCH, documented not hidden: rank product extrapolates badly to hydrogen
 res.append(check("KNOWN MISMATCH: rank product with every hydrogen molecule held out misses by over 1.5x", r1["hydrogen_out"] > 1.5, "%.2f" % r1["hydrogen_out"]))
-res.append(check("the 35 molecules are all present", r1["n"] == 35))
+res.append(check("all 82 molecules are present", r1["n"] == 82))
 print("%d/%d passed" % (sum(res), len(res))); sys.exit(0 if all(res) else 1)
