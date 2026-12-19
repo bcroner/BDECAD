@@ -1,0 +1,7 @@
+molecule,partner_rank,partner_mass_number,r_pm,nu_fundamental_cm1,note
+SbH,51,121,172.2725,1921.8350,CCCBDB Be 5.683094; only omega_e known (omega_exe taken as 0)
+KH,19,39,224.0100,956.2141,"Stwalley-Zemke-Yang JPCRD 20,153 (1991) via page summarizer"
+RbH,37,85,236.6800,908.8635,same source; partner rank beyond training max
+CsH,55,133,249.4300,865.8695,same source; partner rank beyond training max
+AsH,33,75,152.3158,2076.8740,"fundamental band centre from abstract; Be derived from B0,B1"
+SeH,34,80,146.4319,2333.1856,Bernath FTIR constants; re 1.464319 A

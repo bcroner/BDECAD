@@ -1,0 +1,4 @@
+molecule,age_rank_1,age_rank_2,bond_length_pm,pred_k_plain,note
+KH,19,1,224.01,45.00,"registered before computing measured k; plain law fitted on 123; r_e from Stwalley, Zemke, Yang JPCRD 20, 153 (1991) Table 1.1 via page summarizer; rank beyond training range for RbH/CsH"
+RbH,37,1,236.68,48.88,"registered before computing measured k; plain law fitted on 123; r_e from Stwalley, Zemke, Yang JPCRD 20, 153 (1991) Table 1.1 via page summarizer; rank beyond training range for RbH/CsH"
+CsH,55,1,249.43,47.09,"registered before computing measured k; plain law fitted on 123; r_e from Stwalley, Zemke, Yang JPCRD 20, 153 (1991) Table 1.1 via page summarizer; rank beyond training range for RbH/CsH"
