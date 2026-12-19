@@ -83,5 +83,35 @@ print("      held-out six, typical miss: A %.3f  B %.3f  C %.3f  global %.3f" % 
 check("KNOWN MISMATCH: core model is only a tie with the global law on the six held-out hydrides", abs(mC - mG) < 0.05 and mC < 1.25, "C %.3f vs global %.3f" % (mC, mG))
 pa = np.exp(fA(rr[te], rk[te]) - ky[te]); nm = list(lab[te])
 check("KNOWN MISMATCH: fixed -3 slope overpredicts the heavy alkali hydrides RbH and CsH", pa[nm.index("RbH")] > 1.4 and pa[nm.index("CsH")] > 1.4, "RbH %.2f, CsH %.2f" % (pa[nm.index("RbH")], pa[nm.index("CsH")]))
+# ---- round 2: CaH SrH ZnH CdH (predictions registered in data/predictions_registered_hydrides_round2.csv
+# before the measured values were compared; inputs from the Shayesteh 2006 thesis: re and v=1-0 band origin)
+r2 = list(csv.DictReader(open(os.path.join(HERE, "data", "hydrides_round2_measured.csv"))))
+nm2 = [x["molecule"] for x in r2]; rk2 = np.array([float(x["partner_rank"]) for x in r2]); re2 = np.array([float(x["r_pm"]) for x in r2])
+ky2 = np.array([np.log((float(x["partner_mass_number"]) / (float(x["partner_mass_number"]) + 1)) * U * (2 * np.pi * C * float(x["nu_fundamental_cm1"])) ** 2) for x in r2])
+models = {"A": fA, "B": fB, "C": fC, "D": glob}
+e6 = {k: f(rr[te], rk[te]) - ky[te] for k, f in models.items()}
+e4 = {k: f(re2, rk2) - ky2 for k, f in models.items()}
+check("round 2 data present (CaH SrH ZnH CdH)", nm2 == ["CaH", "SrH", "ZnH", "CdH"])
+pooled = {k: miss(np.concatenate([e6[k], e4[k]])) for k in models}
+print("      pooled held-out ten, typical miss: " + "  ".join("%s %.3f" % (k, v) for k, v in pooled.items()))
+check("core model is the best of the four on the pooled held-out ten", pooled["C"] < min(pooled["A"], pooled["B"], pooled["D"]))
+check("CaH and SrH are within 1.3x under the core model", all(abs(np.exp(e4["C"][i])) < 1.3 and np.exp(e4["C"][i]) > 1 / 1.3 for i in (0, 1)), "CaH %.2f, SrH %.2f" % (np.exp(e4["C"][0]), np.exp(e4["C"][1])))
+check("KNOWN MISMATCH: all four models overpredict ZnH and CdH by more than 1.5x", all(np.exp(e4[k][i]) > 1.5 for k in models for i in (2, 3)),
+      "core model ZnH %.2f, CdH %.2f" % (np.exp(e4["C"][2]), np.exp(e4["C"][3])))
+
+# ---- round 3: CuH AgH (predictions registered in data/predictions_registered_hydrides_round3_CuH_AgH.csv before
+# the stiffness comparison; they test the post-hoc idea that misses peak ~0.6-0.7 of the way through a width-18 stage).
+# AgH uses wexe from the same row and weye taken as 0; its Re is quoted to only 3 digits.
+r3 = list(csv.DictReader(open(os.path.join(HERE, "data", "hydrides_round3_measured.csv"))))
+rk3 = np.array([float(x["partner_rank"]) for x in r3]); re3 = np.array([float(x["r_pm"]) for x in r3])
+ky3 = np.array([np.log((float(x["partner_mass_number"]) / (float(x["partner_mass_number"]) + 1)) * U * (2 * np.pi * C * float(x["nu_fundamental_cm1"])) ** 2) for x in r3])
+e2 = {k: f(re3, rk3) - ky3 for k, f in models.items()}
+check("round 3 data present (CuH AgH)", [x["molecule"] for x in r3] == ["CuH", "AgH"])
+check("PREDICTION HELD: core model overpredicts CuH and AgH by more than 1.3x, as registered", all(np.exp(e2["C"]) > 1.3), "CuH %.2f, AgH %.2f" % tuple(np.exp(e2["C"])))
+pooled12 = {k: miss(np.concatenate([e6[k], e4[k], e2[k]])) for k in models}
+print("      pooled held-out twelve, typical miss: " + "  ".join("%s %.3f" % (k, v) for k, v in pooled12.items()))
+check("core model is still the best of the four on the pooled twelve", pooled12["C"] < min(pooled12["A"], pooled12["B"], pooled12["D"]))
+check("KNOWN MISMATCH: no model gets CuH and AgH within 1.3x", all(np.exp(e2[k]).min() > 1.3 for k in models))
+
 print("\n%d/%d checks pass" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)
