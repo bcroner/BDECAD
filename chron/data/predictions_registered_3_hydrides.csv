@@ -1,0 +1,4 @@
+molecule,age_rank_1,age_rank_2,bond_length_pm,pred_k_rank_product,pred_k_hydrogen_own_law,pred_k_length_only
+HS,16,1,134.061,366.6,335.8,499.2
+GeH,32,1,158.782,261.6,267.1,345.6
+GaH,31,1,166.295,210.8,226.2,312.6
