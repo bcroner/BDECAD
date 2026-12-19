@@ -1,0 +1,3 @@
+molecule,partner_rank,partner_mass_number,r_pm,nu_fundamental_cm1,note
+ScH,21,45,177.54,1546.973,"Ram & Bernath 1996 (FT emission), DeltaG1/2 1546.9730(14), Be 5.425432, re 1.775427 A; r from CCCBDB Be 5.425432"
+TiH,22,48,178.47,1520.0,"Linton, Steimle, Frey gas-phase dispersed fluorescence, DeltaG1/2 1520(10); r from CCCBDB Be 5.36206 (may be B0 not Be; ~1% shorter if so); nu +-10 gives k +-1.3%"
