@@ -1,0 +1,20 @@
+star,mass_solar,sigma_solar,mass_units_12M,phase_turns,in_primary_sample,method,source
+Sirius B,1.018,0.011,12.216,0.216,True,visual orbit,Bond 2017 (arXiv 1703.10625)
+Procyon B,0.592,0.006,7.104,0.104,True,visual orbit,Bond 2015 (arXiv 1510.00485)
+40 Eri B,0.573,0.018,6.876,-0.124,True,visual orbit,Table 7 of arXiv 2012.04847
+Gl 86 B,0.596,0.01,7.152,0.152,True,astrometric orbit,Table 7 of arXiv 2012.04847
+HD 159062 B,0.609,0.011,7.308,0.308,True,astrometric orbit,Table 7 of arXiv 2012.04847
+12 Psc B,0.605,0.022,7.26,0.26,False,astrometric orbit,Table 7 of arXiv 2012.04847
+Stein 2051 B,0.675,0.051,8.1,0.1,False,gravitational deflection,Table 7 of arXiv 2012.04847
+HD 114174 B,0.591,0.011,7.092,0.092,True,astrometric orbit,"Zhang 2023 (MNRAS 524, 695)"
+CSS 080502,0.476,0.004,5.712,-0.288,True,eclipsing,"Parsons 2017 (MNRAS 470, 4473)"
+CSS 09704,0.416,0.036,4.992,-0.008,False,eclipsing,Parsons 2017
+CSS 21357,0.658,0.01,7.896,-0.104,True,eclipsing,Parsons 2017
+CSS 40190,0.482,0.008,5.784,-0.216,True,eclipsing,Parsons 2017
+RR Cae,0.448,0.002,5.376,0.376,True,eclipsing,Parsons 2017
+SDSS J0024+1745,0.534,0.009,6.408,0.408,True,eclipsing,Parsons 2017
+SDSS J0106-0014,0.441,0.014,5.292,0.292,True,eclipsing,Parsons 2017
+SDSS J0110+1326,0.466,0.009,5.592,-0.408,True,eclipsing,Parsons 2017
+SDSS J0314+0206,0.596,0.009,7.152,0.152,True,eclipsing,Parsons 2017
+SDSS J1021+1744,0.534,0.004,6.408,0.408,True,eclipsing,Parsons 2017
+SDSS J1028+0931,0.415,0.004,4.98,-0.02,True,eclipsing,Parsons 2017
