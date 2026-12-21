@@ -27,11 +27,14 @@ inline int64_t to_getfactors_literal(const Literal& l) {
 
 // Clauses that are always true (contain a TRUE literal, or both x and ~x) are dropped, as getfactors'
 // own input reader does.
+// Default (expand_short = false): every clause has exactly three entries, short clauses padded with FALSE (-1).
+// The solver's verdict is correct on this form, but the assignment it returns omits variables that are forced by
+// unit clauses: pass the solver's array through apply_forced_units() before using it.
 // expand_short = true rewrites each unit / 2-clause as the equivalent set of full 3-clauses over extra
 // variables (a unit becomes the 4 corners of a face, a 2-clause becomes its 2 corners of an edge), because
 // the getfactors solver returns a non-satisfying assignment when given FALSE-padded short clauses (see
 // tests/integration_getfactors.cpp).  Needs num_vars >= 3.
-inline GetfactorsInstance to_getfactors(const std::vector<Clause3CNF>& cl_in, size_t num_vars, bool expand_short = true) {
+inline GetfactorsInstance to_getfactors(const std::vector<Clause3CNF>& cl_in, size_t num_vars, bool expand_short = false) {
     GetfactorsInstance g;
     g.n = static_cast<int64_t>(num_vars) + 2;
     std::vector<Clause3CNF> cl;
@@ -71,6 +74,18 @@ inline std::vector<uint8_t> from_getfactors_solution(const bool* sln, size_t num
     std::vector<uint8_t> out(num_vars, 0);
     for (size_t i = 0; i < num_vars; ++i) out[i] = sln[kFirstVarAddr + i] ? 1 : 0;
     return out;
+}
+
+// getfactors fills sln from its search bits Z, which do not carry the values forced by unit clauses (a clause with two
+// FALSE entries). Overwrite those variables with the forced value; asg is indexed by variable (id - 2).
+inline void apply_forced_units(const GetfactorsInstance& g, std::vector<uint8_t>& asg) {
+    for (const auto& t : g.clauses) {
+        const int fl = (t[0] == -1) + (t[1] == -1) + (t[2] == -1);
+        if (fl < 2) continue;
+        const int64_t v = t[0] != -1 ? t[0] : t[1] != -1 ? t[1] : t[2];
+        const int64_t a = v < 0 ? -v : v;
+        if (a >= 2 && static_cast<size_t>(a - 2) < asg.size()) asg[a - 2] = v > 0 ? 1 : 0;
+    }
 }
 
 } // namespace bdecad::agsi

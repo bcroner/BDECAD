@@ -1,0 +1,3 @@
+molecule,partner_rank,partner_mass_number,r_pm,phi_in_stage,pred_k_N_per_m__core_alone,pred_k_N_per_m__core_hump_early_module,pred_k_N_per_m__plain_global,r_source
+HgH,80,202,176.62,0.812,202.1,199.3,257.2,"NIST WebBook re=1.76620 A (bracketed; Kosman&Hinze 1975 / Stwalley 1975), 202HgH"
+AuH,79,197,152.385,0.781,339.3,319.1,488.8,"NIST WebBook re=1.52385 A, 197AuH (no specific reference attached)"

@@ -24,7 +24,7 @@ static bool eval(const std::vector<Clause3CNF>& cl, const std::vector<uint8_t>& 
     return true;
 }
 static bool run_getfactors(const std::vector<Clause3CNF>& cl, size_t nv, std::vector<uint8_t>& asg, bool expand) {
-    auto g = to_getfactors(cl, nv, expand);
+    auto g = to_getfactors(cl, nv, expand == 1);
     std::vector<std::array<long long, 3>> store;   // getfactors uses __int64 (long long)
     for (auto& t : g.clauses) store.push_back({t[0], t[1], t[2]});
     std::vector<long long*> rows;
@@ -34,10 +34,11 @@ static bool run_getfactors(const std::vector<Clause3CNF>& cl, size_t nv, std::ve
     const bool sat = SATSolver_isSat(&s, sln);
     SATSolver_destroy(&s);
     if (sat) asg = from_getfactors_solution(sln, nv);
+    if (sat && expand == 2) apply_forced_units(g, asg);   // padded input: add the forced unit values
     delete[] sln; return sat;
 }
 int main() {
-    for (int expand = 0; expand < 2; ++expand) {
+    for (int expand = 0; expand < 3; ++expand) {
     std::mt19937 rng(2024); int verdict_bad0 = 0, verdict_bad1 = 0, asg_bad0 = 0, asg_bad1 = 0, total = 0, sat_cnt = 0, closure_unsat = 0; double t0 = 0, t1 = 0;
     for (int it = 0; it < 400; ++it) {
         const int n = 5 + rng() % 8, m = n + rng() % (5 * n); std::vector<Clause3CNF> cl;
