@@ -1,0 +1,4 @@
+molecule,rank_a,rank_b,mass_number_a,mass_number_b,r_pm,phi_a,pred_k_N_per_m__plain_global,pred_k_N_per_m__pair_level_hump_early,r_source
+ZnF,30,9,64,19,176.77,0.667,463.2,374.4,"Flory/Ziurys 2006 JCP 125 194304 mm-wave, re=1.7677 A (64Zn19F)"
+ZnCl,30,17,64,35,213.003305,0.667,278.4,234.2,"Tenenbaum/Ziurys 2007 JMS 244 153, re=2.13003305(24) A (64Zn35Cl)"
+ZnBr,30,35,64,79,226.848,0.667,300.0,240.5,"Ziurys 2019 JCP 150 034303, re=2.26848(90) A (64Zn79Br)"

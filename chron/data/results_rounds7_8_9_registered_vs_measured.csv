@@ -1,0 +1,16 @@
+round,molecule,quantity,measured_N_per_m,prediction_N_per_m,prediction_model,pred_over_measured,measured_basis
+7,ZnF,diatomic k,327.5,374.4,pair_level_hump_early,1.14,"dG1/2 from CCCBDB we 620, wexe 2"
+7,ZnCl,diatomic k,200.2,234.2,pair_level_hump_early,1.17,"dG1/2 from CCCBDB we 390.5, wexe 1.5"
+7,ZnBr,diatomic k,167.9,240.5,pair_level_hump_early,1.43,"dG1/2 from we 286, wexe 1.04 (derived from rotational data)"
+8,ScF,diatomic k,417.2,335.34,pair_level_hump_early,0.8,"ΔG1/2 from ωe 735.6, ωexe 3.8"
+8,LiS,diatomic k,113.8,91.94,pair_level_hump_early,0.81,"ωe only (no ωexe tabulated): harmonic, so upper bound on ΔG1/2"
+9,H2O,stretch f_r (sym approx),838.0,794.5,hydrogen_core_form,0.95,"harmonic w1,w3 from CCCBDB triatomics; valence stretch only, f_r*alpha=0"
+9,H2O,stretch f_r - f_rr' (exact in VFF),849.9,794.5,same,0.93,asymmetric stretch only
+9,H2S,stretch f_r (sym approx),425.1,343.4,hydrogen_core_form,0.81,"harmonic w1,w3 from CCCBDB triatomics; valence stretch only, f_r*alpha=0"
+9,H2S,stretch f_r - f_rr' (exact in VFF),426.4,343.4,same,0.81,asymmetric stretch only
+9,SO2,stretch f_r (sym approx),1027.1,871.7,pair_level_hump_early,0.85,"harmonic w1,w3 from CCCBDB triatomics; valence stretch only, f_r*alpha=0"
+9,SO2,stretch f_r - f_rr' (exact in VFF),1030.2,871.7,same,0.85,asymmetric stretch only
+9,NO2,stretch f_r (sym approx),1088.6,1230.1,pair_level_hump_early,1.13,"harmonic w1,w3 from CCCBDB triatomics; valence stretch only, f_r*alpha=0"
+9,NO2,stretch f_r - f_rr' (exact in VFF),891.2,1230.1,same,1.38,asymmetric stretch only
+9,O3,stretch f_r (sym approx),620.0,1008.9,pair_level_hump_early,1.63,"harmonic w1,w3 from CCCBDB triatomics; valence stretch only, f_r*alpha=0"
+9,O3,stretch f_r - f_rr' (exact in VFF),456.4,1008.9,same,2.21,asymmetric stretch only

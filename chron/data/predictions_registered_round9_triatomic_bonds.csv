@@ -1,0 +1,6 @@
+molecule,central,terminal,rank_central,rank_terminal,mass_number_central,mass_number_terminal,r_pm,angle_deg,pred_k_N_per_m__pair_level_hump_early,pred_k_N_per_m__hydrogen_core_form,geometry_source
+H2O,O,H,8,1,16,1,95.87,103.9,1154.1,794.5,NIST triatomic appendix re
+H2S,S,H,16,1,32,1,133.56,92.11,399.5,343.4,NIST triatomic appendix re
+SO2,S,O,16,8,32,16,143.076,119.33,871.7,,NIST triatomic appendix re
+NO2,N,O,7,8,14,16,119.47,133.82,1230.1,,NIST triatomic appendix re
+O3,O,O,8,8,16,16,127.17,116.78,1008.9,,NIST triatomic appendix re
