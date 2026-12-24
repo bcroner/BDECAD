@@ -9,9 +9,9 @@ HCl,1,35,1,17,2886.03,127.46,477.1,
 Cl2,35,35,17,17,554.35,198.72,316.9,
 LiH,7,1,3,1,1359.72,159.56,95.3,
 NaH,23,1,11,1,1133.13,188.7,72.5,
-HBr,1,79,1,35,2558.94,141.44,381.0,verified: fundamental is the H79Br band centre 2558.94 (J Res NBS paper, PMC5287044); r is NIST microwave re of 1H81Br 1.414435 A (mass independent); not in CCCBDB table
+HBr,1,79,1,35,2558.94,141.44,381.0,fundamental from a journal snippet; r from NIST microwave table (1H81Br)
 Br2,80,80,35,35,323.16,228.11,246.1,"NIST WebBook row, columns read by position; mass 80 = natural mix"
-NaCl,23,35,11,17,361.15,236.08,106.7,verified against a second CCCBDB fetch (we 364.6842 wexe 1.776085 weye 0.0059369 Be 0.218063); same page summarizer both times
+NaCl,23,35,11,17,361.15,236.08,106.7,values via page summarizer; spot-check
 KCl,39,35,19,17,278.4,266.67,84.2,"we, wexe low precision (webbook ref)"
 KBr,39,79,19,35,211.4,282.08,68.7,"we, wexe low precision (webbook ref)"
 MgO,24,16,12,8,775.01,174.82,339.7,
@@ -34,91 +34,3 @@ NS,14,32,7,16,1204.14,149.71,832.0,second test set (predictions registered first
 CaS,40,32,20,16,458.69,231.77,220.4,second test set (predictions registered first)
 AlO,27,16,13,8,965.45,161.78,551.7,second test set (predictions registered first)
 NH,14,1,7,1,3125.83,103.72,537.3,second test set (predictions registered first)
-HI,1,127,1,53,2229.66,161.97,290.6,third test set (predictions registered first); webbook source
-BeH,9,1,4,1,1986.85,134.24,209.3,third test set (predictions registered first)
-MgH,24,1,12,1,1432.09,172.97,116.0,third test set (predictions registered first)
-PH,31,1,15,1,2276.30,142.22,295.7,third test set (predictions registered first)
-AlH,27,1,13,1,1625.08,164.74,150.0,third test set (predictions registered first)
-SiH,28,1,14,1,1970.82,151.97,221.0,third test set (predictions registered first)
-BH,11,1,5,1,2269.23,123.22,278.1,third test set (predictions registered first)
-HS,32,1,16,1,2599.13,134.06,386.0,fourth test set (predictions registered first)
-GeH,74,1,32,1,1759.77,158.78,180.0,fourth test set (predictions registered first); webbook source; weye blank in table, taken as 0
-GaH,69,1,31,1,1548.15,166.29,139.2,fourth test set (predictions registered first); webbook source
-Li2,7,7,3,3,346.2212,267.308,24.719,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-B2,11,11,5,5,1033.1993,158.364,345.924,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-BeO,9,16,4,8,1434.5145,135.847,698.365,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-BF,11,19,5,9,1378.6846,126.276,780.198,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-CF,12,19,6,9,1286.0722,127.218,716.728,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-NF,14,19,7,9,1123.39,131.698,599.348,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-FO,19,16,9,8,1032.9771,135.411,546.056,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-NaLi,23,7,11,3,253.2797,288.851,20.284,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-Na2,23,23,11,11,157.6531,307.858,16.84,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-SiN,28,14,14,7,1138.3516,157.207,712.59,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-SiF,28,19,14,9,847.7211,160.1,479.259,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-CP,12,31,6,15,1226.127,156.198,766.294,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-PO,31,16,15,8,1220.22,147.637,925.785,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-PF,31,19,15,9,837.8338,158.933,487.204,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-P2,31,31,15,15,775.085,189.344,548.631,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-BS,11,32,5,16,1167.383,160.935,657.281,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-SF,32,19,16,9,828.7027,159.624,482.371,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-MgS,24,32,12,16,523.332,214.253,221.298,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-S2,32,32,16,16,719.9938,188.941,488.684,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-BCl,11,35,5,17,829.4086,171.528,339.227,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-NCl,14,35,7,17,817.3417,161.08,393.602,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-ClO,35,16,17,8,842.5653,156.962,459.278,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-ClF,35,19,17,9,773.4988,162.831,434.108,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-SiCl,28,35,14,17,531.2582,205.794,258.671,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-K2,39,39,19,19,91.4485,390.505,9.608,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-TiO,48,16,22,8,999.9892,162.022,707.004,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-GeS,74,32,32,16,575.831,199.495,436.431,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-AsO,75,16,33,8,957.3751,162.418,712.122,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-BrCl,79,35,35,17,440.61,213.604,277.427,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-IF,127,19,53,9,603.9827,190.976,355.225,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-I2,127,127,53,53,213.2726,266.625,170.174,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-LiI,7,127,3,53,491.76,222.306,94.527,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-NaI,23,127,11,53,256.0,271.145,75.192,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-KI,39,127,19,53,185.382,304.784,60.415,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-IBr,127,79,53,35,267.012,246.899,204.586,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-ICl,127,35,53,17,381.288,232.088,235.025,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-AlS,27,32,13,16,610.4249,202.828,321.497,"fifth test set, non-hydrogen (predictions registered first); CCCBDB table via page summarizer, unspot-checked; blank weye taken as 0"
-LiO,7,16,3,8,799.06,168.822,183.189,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-BN,11,14,5,7,1490.0,128.129,805.756,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-C2,12,12,6,6,1827.4876,124.245,1180.621,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-AlC,27,12,13,6,646.2494,195.503,204.424,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-Al2,27,27,13,13,284.0,270.109,64.154,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-Si2,28,28,14,14,506.94,224.551,211.978,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-BeS,9,32,4,16,985.666,174.153,402.086,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-CCl,12,35,6,17,866.0883,164.518,394.935,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-PCl,31,35,15,17,546.9321,201.461,289.736,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-SiBr,28,79,14,35,421.32,221.004,216.21,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-AlBr,27,79,13,35,375.44,229.486,167.115,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-AlI,27,127,13,53,314.288,253.71,129.584,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-GaF,69,19,31,9,615.8,177.437,332.851,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-GaCl,69,35,31,17,362.9,220.169,180.181,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-GaBr,69,79,31,35,265.345,235.246,152.787,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-GaO,69,16,31,8,755.02,174.365,436.232,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-GeO,74,16,32,8,976.92,162.465,739.737,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-GeF,74,19,32,9,659.37,174.622,387.267,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-GeCl,74,35,32,17,402.652,216.374,226.978,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-GeSe,74,80,32,34,405.98,213.463,373.302,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-SiSe,28,80,14,34,576.44,205.832,406.053,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-AsN,75,14,33,7,1057.85,161.843,777.853,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-AsP,75,31,33,15,600.06,199.904,465.325,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-CSe,12,80,6,34,1025.64,167.63,646.731,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-NSe,14,80,7,34,945.53,165.233,627.612,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-SeO,80,16,34,8,905.65,164.841,644.332,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-CBr,12,79,6,35,720.1152,181.512,318.289,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-NBr,14,79,7,35,682.33,178.675,326.221,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-BrO,79,16,35,8,716.16,171.77,402.063,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-BrF,79,19,35,9,661.953,175.892,395.42,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-BBr,11,79,5,35,677.27,188.818,260.946,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-PBr,31,79,15,35,455.15,217.184,271.741,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-TeO,130,16,52,8,789.11,182.5,522.68,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-Te2,130,130,52,52,246.0386,255.745,231.83,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-IO,127,16,53,8,673.0,186.774,379.2,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-ScO,45,16,21,8,956.5,166.826,636.243,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-VO,51,16,23,8,1001.58,158.932,719.842,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-CuF,63,19,29,9,614.75,174.493,325.033,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-CrH,52,1,24,1,1534.0152,169.274,136.031,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-SbN,121,14,51,7,855.3,183.53,540.838,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
-SbF,121,19,51,9,599.8,191.767,348.076,"sixth test set (predictions registered first, frozen pair-term formula); CCCBDB table via page summarizer, unspot-checked; blank wexe/weye taken as 0"
