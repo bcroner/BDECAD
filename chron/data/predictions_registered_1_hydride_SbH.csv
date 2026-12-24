@@ -1,0 +1,2 @@
+molecule,age_rank_1,age_rank_2,bond_length_pm,pred_k_plain,note
+SbH,51,1,172.27,230.51,"registered before computing measured k; plain law fitted on 123; Be from CCCBDB expdiatomicsx (2005Yu/Fu); omega_e only, omega_e*x_e blank taken as 0"

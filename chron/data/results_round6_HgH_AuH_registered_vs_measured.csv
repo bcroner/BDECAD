@@ -1,0 +1,3 @@
+molecule,measured_k_N_per_m,pred_core_alone,pred_module,pred_plain_global,ratio_core,ratio_module,ratio_plain
+HgH,84.9,202.1,199.3,257.2,2.38,2.35,3.03
+AuH,288.2,339.3,319.1,488.8,1.18,1.11,1.7

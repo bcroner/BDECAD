@@ -1,0 +1,3 @@
+molecule,age_rank_1,age_rank_2,bond_length_pm,pred_k_plain,note
+AsH,33,1,152.32,320.24,registered before computing measured k; AsH Be derived from B0 (LMR) and B1 (diode laser); SeH r_e from Bernath 2000 FTIR; sources via search-result abstracts
+SeH,34,1,146.43,386.28,registered before computing measured k; AsH Be derived from B0 (LMR) and B1 (diode laser); SeH r_e from Bernath 2000 FTIR; sources via search-result abstracts

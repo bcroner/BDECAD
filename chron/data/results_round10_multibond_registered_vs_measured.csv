@@ -1,0 +1,6 @@
+molecule,n_bonds_at_center,measured_quantity,measured_N_per_m,prediction_N_per_m,prediction_model,pred_over_measured,frequency_basis
+CO2,2,f_r (exact in valence force field),1546.8,1288.7,pair_level_hump_early,0.83,"nu1 1333, nu3 2349; nu1 is Fermi-resonance perturbed; Shimanouchi tables, NIST NSRDS-NBS 39"
+CS2,2,f_r (exact in valence force field),758.9,528.9,pair_level_hump_early,0.7,"nu1 658, nu3 1535; Shimanouchi tables, NIST NSRDS-NBS 39"
+CH4,4,"f_r+3f_rr' (a1 stretch, exact)",501.3,436.9,hydrogen_core_form,0.87,"nu1 2917; collective, includes interaction constant; Shimanouchi tables, NIST NSRDS-NBS 39"
+SiH4,4,"f_r+3f_rr' (a1 stretch, exact)",281.8,228.7,hydrogen_core_form,0.81,"nu1 2187; collective; Shimanouchi tables, NIST NSRDS-NBS 39"
+PH3,3,"f_r approx (stretch-only, no stretch-bend mixing)",308.9,258.7,hydrogen_core_form,0.84,"nu1 2323, nu3 2328; Shimanouchi tables, NIST NSRDS-NBS 39"

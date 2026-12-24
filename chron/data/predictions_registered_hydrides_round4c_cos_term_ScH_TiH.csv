@@ -1,0 +1,3 @@
+molecule,partner_rank,r_pm,g_feature,pred_k_N_per_m__core_plus_cos_term,term
+ScH,21,177.54,0.500,127.64,wide*cos(2pi phi)
+TiH,22,178.47,0.174,117.17,wide*cos(2pi phi)

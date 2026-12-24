@@ -1,0 +1,3 @@
+molecule,partner_rank,r_pm,r_source,pred_k_N_per_m__A,pred_k_N_per_m__B,pred_k_N_per_m__C,pred_k_N_per_m__D,rule_registered
+ScH,21,177.54,"CCCBDB Be (ScH 1996Ram/Ber, TiH 1996Lau/Lin); TiH value may be B0 not Be",144.84,136.16,131.05,131.13,"early in an 18-wide stage (phi 0.17, 0.22): core-model pred/meas expected within 1.3 (like CaH 0.94, SrH 1.03)"
+TiH,22,178.47,"CCCBDB Be (ScH 1996Ram/Ber, TiH 1996Lau/Lin); TiH value may be B0 not Be",145.01,136.43,130.70,131.11,"early in an 18-wide stage (phi 0.17, 0.22): core-model pred/meas expected within 1.3 (like CaH 0.94, SrH 1.03)"

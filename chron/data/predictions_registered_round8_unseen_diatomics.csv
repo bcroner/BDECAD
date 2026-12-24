@@ -1,0 +1,7 @@
+molecule,rank_a,rank_b,mass_number_a,mass_number_b,r_pm_from_Be,pred_k_N_per_m__plain_global,pred_k_N_per_m__pair_level_hump_early,pred_k_N_per_m__hydrogen_core_form,r_source
+ScF,21,9,45,19,178.765,370.66,335.34,,CCCBDB webbook
+LiS,3,16,7,32,214.969,84.65,91.94,,CCCBDB 2001Bre/Ziu:249
+NaS,11,16,23,32,248.882,83.73,96.13,,CCCBDB 2012Kha/Hoc:145
+PS,15,16,31,32,190.028,318.39,358.07,,CCCBDB 1999Kle/Kli:137-145
+CaC,20,6,40,12,230.155,97.98,95.37,,CCCBDB 2002Hal/App:L67
+TeH,52,1,130,1,165.592,276.83,253.31,227.99,CCCBDB 1989Fin/Set:19-28

@@ -1,0 +1,5 @@
+molecule,partner_rank,partner_mass_number,r_pm,nu_fundamental_cm1,note
+CaH,20,40,200.2360,1260.12775,"Shayesteh thesis (Waterloo 2006) Table 2.4 G1, re 2.002360 A"
+SrH,38,88,214.6057,1172.80311,"same thesis, Table 2.4 G1, re 2.146057 A"
+ZnH,30,64,159.3478,1496.47788,"same thesis, Table 3.1 G1, re 1.593478 A"
+CdH,48,114,176.0098,1336.95760,"same thesis, Table 3.2 G1, re 1.760098 A"
