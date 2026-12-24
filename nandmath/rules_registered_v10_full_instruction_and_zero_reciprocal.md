@@ -25,3 +25,7 @@ K6. Addresses 0 and 1 hold 0 and 1 in the machine memory and in every body run.
 
 ## Scope
 Not tested: literal operand words, infinity operands to sum and difference, reciprocal of infinite or infinitesimal, rational coefficients, timing of the pending write beyond one cycle. The reference model is mine.
+
+## Supplement v10b (registered 2026-12-24 AFTER seeing K2, BEFORE its run)
+Seen in K2: the generator for "difference FAIL" produced only special-operand failures (15 of 15); no sum or difference OVERFLOW case reached the circuit (in a 60-draw check afterwards, 3 of 60 draws were overflow, 29 special). That subcase of K2 was therefore not exercised.
+S1. 30 cases each of three overflow kinds, L != R, finite words, reference tag must be 'sumfail': (a) numerator overflow, L_a = 2^62 / 1 and R_a = -2^62 / 1 (difference 2^63); (b) denominator product >= 2^64, y_L = y_R = 2^33; (c) denominator product exactly 2^64 - 1, y_L = 2^32 - 1, y_R = 2^32 + 1 (reserved pattern). Other fields random finite small. Seed 20261228. PASS = FAIL flag 1 in all 90 and reference tag 'sumfail' in all 90; 0 mismatches.
