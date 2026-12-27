@@ -30,3 +30,9 @@ foreach(TARGET_NAME bdecad_pilot bdecad_cli)
         target_compile_options(${TARGET_NAME} PRIVATE -O3 -Wall -Wextra)
     endif()
 endforeach()
+
+# Track 1-3 Mathematics, Physics & Chemistry verification targets
+foreach(SCI_TEST test_cad_ddg_math test_cad_physics_fea test_cad_chemistry_materials)
+    add_executable(${SCI_TEST} tests/${SCI_TEST}.cpp)
+    target_include_directories(${SCI_TEST} PRIVATE include)
+endforeach()
