@@ -1,40 +1,26 @@
-name: BDECAD Cross-Repo AGSI Integration (BDECAD + BriansDB + SLAM)
+name: BDECAD Science & CAD CI
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
 
 jobs:
-  unified-agsi-build:
+  build-and-verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout BDECAD into workspace/BDECAD
-        uses: actions/checkout@v4
-        with:
-          path: BDECAD
-
-      - name: Checkout sibling bcroner/BriansDB
-        uses: actions/checkout@v4
-        with:
-          repository: bcroner/BriansDB
-          path: BriansDB
-        continue-on-error: true
-
-      - name: Checkout sibling bcroner/SLAM
-        uses: actions/checkout@v4
-        with:
-          repository: bcroner/SLAM
-          path: SLAM
-        continue-on-error: true
-
-      - name: Configure & Build BDECAD Pilot + Interactive CAD CLI
+      - uses: actions/checkout@v5
+      - name: Configure & Build BDECAD
         run: |
-          cmake -S BDECAD -B build -DCMAKE_BUILD_TYPE=Release
-          cmake --build build --config Release
-
-      - name: Run Automated AGSI Verification & CLI Smoke Test
+          mkdir -p build && cd build
+          cmake .. -DCMAKE_BUILD_TYPE=Release
+          cmake --build . -j$(nproc)
+      - name: Run Mathematics, Physics & Chemistry Verification Suite
         run: |
-          ./build/bdecad_pilot
-          ./build/bdecad_cli --demo
+          cd build
+          ./test_cad_ddg_math
+          ./test_cad_physics_fea
+          ./test_cad_chemistry_materials
+          ./bdecad_cli --verify-science
+          ./bdecad_cli --science-demo /tmp/ci_bdecad_demo.bdb
