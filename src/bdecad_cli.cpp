@@ -1,3 +1,4 @@
+#include "cad_science_exporter.hpp"
 #include <string_view>
 #include "cad_ddg_math.hpp"
 #include "cad_physics_fea.hpp"
@@ -125,6 +126,10 @@ void execute_prompt_pipeline(const std::string& prompt, CadAssembly4D& active_ca
 } // namespace
 
 int main(int argc, char* argv[]) {
+    if (argc >= 2 && std::string_view(argv[1]) == "--science-demo") {
+        std::string out_path = (argc >= 3) ? argv[2] : "/tmp/bdecad_science_demo.bdb";
+        return bdecad::science::run_science_demo_export(out_path);
+    }
     if (argc >= 2 && std::string_view(argv[1]) == "--verify-science") {
         auto mat = bdecad::chemistry::MolecularAndMaterialsEngine::lookup_material("Ti-6Al-4V");
         std::cout << "[PASS] bdecad_cli --verify-science: Math, Physics & Chemistry (" << mat.formula << ") active.\n";
