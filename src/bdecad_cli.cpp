@@ -124,21 +124,13 @@ void execute_prompt_pipeline(const std::string& prompt, CadAssembly4D& active_ca
 
 } // namespace
 
-int main(in
-    if (argc >= 2 && std::string_view(argv[1]) == "--verify-science") {
+int main(int argc, char* argv[]) {
     if (argc >= 2 && std::string_view(argv[1]) == "--verify-science") {
         auto mat = bdecad::chemistry::MolecularAndMaterialsEngine::lookup_material("Ti-6Al-4V");
-        std::cout << "[PASS] bdecad_cli --verify-science: Math (DDG/Constraints), Physics (FEA/Thermal) & Chemistry ("
-                  << mat.formula << ") active.\n";
+        std::cout << "[PASS] bdecad_cli --verify-science: Math, Physics & Chemistry (" << mat.formula << ") active.\n";
         return 0;
     }
 
-        auto mat = bdecad::chemistry::MolecularAndMaterialsEngine::lookup_material("Ti-6Al-4V");
-        std::cout << "[PASS] bdecad_cli --verify-science: Math (DDG/Constraints), Physics (FEA/Thermal) & Chemistry ("
-                  << mat.formula << ") active.\n";
-        return 0;
-    }
-t argc, char* argv[]) {
     CadAssembly4D active_cad = CadPhysicsSandbox::synthesize_from_sat("default_4d_part", {1, 1, 0, 1}, 4);
     uint16_t cur_frame = 0;
 

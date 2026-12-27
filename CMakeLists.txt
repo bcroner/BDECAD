@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(BDECAD LANGUAGES CXX)
+project(BDECAD LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -32,7 +32,6 @@ foreach(TARGET_NAME bdecad_pilot bdecad_cli)
     endif()
 endforeach()
 
-# Track 1-3 Mathematics, Physics & Chemistry verification targets
 foreach(SCI_TEST test_cad_ddg_math test_cad_physics_fea test_cad_chemistry_materials)
     add_executable(${SCI_TEST} tests/${SCI_TEST}.cpp)
     target_include_directories(${SCI_TEST} PRIVATE include)
