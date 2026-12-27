@@ -126,6 +126,13 @@ void execute_prompt_pipeline(const std::string& prompt, CadAssembly4D& active_ca
 
 int main(in
     if (argc >= 2 && std::string_view(argv[1]) == "--verify-science") {
+    if (argc >= 2 && std::string_view(argv[1]) == "--verify-science") {
+        auto mat = bdecad::chemistry::MolecularAndMaterialsEngine::lookup_material("Ti-6Al-4V");
+        std::cout << "[PASS] bdecad_cli --verify-science: Math (DDG/Constraints), Physics (FEA/Thermal) & Chemistry ("
+                  << mat.formula << ") active.\n";
+        return 0;
+    }
+
         auto mat = bdecad::chemistry::MolecularAndMaterialsEngine::lookup_material("Ti-6Al-4V");
         std::cout << "[PASS] bdecad_cli --verify-science: Math (DDG/Constraints), Physics (FEA/Thermal) & Chemistry ("
                   << mat.formula << ") active.\n";

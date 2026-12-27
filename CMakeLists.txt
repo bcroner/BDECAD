@@ -15,7 +15,8 @@ foreach(TARGET_NAME bdecad_pilot bdecad_cli)
 
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../BriansDB/include/media_db.hpp")
         target_include_directories(${TARGET_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../BriansDB/include")
-        target_sources(${TARGET_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../BriansDB/src/igdc_engine.cpp")
+        target_sources(${TARGET_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../BriansDB/src/igdc_engine.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/../BriansDB/third_party/libsais/libsais.c")
+        target_include_directories(${TARGET_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../BriansDB/third_party/libsais")
         target_compile_definitions(${TARGET_NAME} PRIVATE BDECAD_HAS_BRIANSDB=1)
     endif()
 
