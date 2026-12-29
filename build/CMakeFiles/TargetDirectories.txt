@@ -5,5 +5,6 @@
 /Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles/test_cad_chemistry_materials.dir
 /Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles/test_halide_3sat_verifier.dir
 /Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles/test_group12_crystal_manifold.dir
+/Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles/test_group12_crystal_fea.dir
 /Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles/edit_cache.dir
 /Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles/rebuild_cache.dir

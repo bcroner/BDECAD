@@ -1,3 +1,4 @@
+#include "group12_crystal_fea.hpp"
 #include "group12_crystal_manifold.hpp"
 #include "cad_science_exporter.hpp"
 #include <string_view>
@@ -222,6 +223,29 @@ int main(int argc, char* argv[]) {
     if (argc >= 2 && std::string_view(argv[1]) == "--science-demo") {
         std::string out_path = (argc >= 3) ? argv[2] : "/tmp/bdecad_science_demo.bdb";
         return bdecad::science::run_science_demo_export(out_path);
+    }
+    if (argc >= 2 && std::string_view(argv[1]) == "--fea-halide-crystal") {
+        if (argc < 6) {
+            std::cerr << "Usage: bdecad_cli --fea-halide-crystal <Formula> <nx> <ny> <nz>\n";
+            return 2;
+        }
+        bdecad::chemistry::Group12Metal m{};
+        bdecad::chemistry::Halogen x{};
+        if (!parse_group12_formula(argv[2], m, x)) {
+            std::cerr << "[ERROR] Unknown Group 12 dihalide formula: " << argv[2] << "\n";
+            return 2;
+        }
+        uint32_t nx = static_cast<uint32_t>(std::stoul(argv[3]));
+        uint32_t ny = static_cast<uint32_t>(std::stoul(argv[4]));
+        uint32_t nz = static_cast<uint32_t>(std::stoul(argv[5]));
+        auto r = bdecad::physics::Group12CrystalFeaEngine::simulate_crystal_thermo_stress(m, x, nx, ny, nz);
+        std::cout << "[PASS] FEA " << r.formula << " (" << r.motif << ", CN=" << static_cast<int>(r.coordination_number)
+                  << ") | Tets=" << r.tetra_element_count
+                  << " | E_eff=" << r.effective_youngs_modulus_gpa << " GPa"
+                  << " | MaxVonMises=" << r.max_von_mises_mpa << " MPa"
+                  << " | MeanVonMises=" << r.mean_von_mises_mpa << " MPa"
+                  << " | T=[" << r.min_final_temp_k << ", " << r.max_final_temp_k << "] K\n";
+        return 0;
     }
     if (argc >= 2 && std::string_view(argv[1]) == "--export-halide-crystal") {
         if (argc < 7) {

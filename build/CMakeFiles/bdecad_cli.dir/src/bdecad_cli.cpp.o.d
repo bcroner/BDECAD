@@ -1,7 +1,6 @@
 CMakeFiles/bdecad_cli.dir/src/bdecad_cli.cpp.o: \
   /Users/briancroner/Documents/GitHub/BDECAD/src/bdecad_cli.cpp \
-  /Users/briancroner/Documents/GitHub/BDECAD/include/group12_crystal_manifold.hpp \
-  /Users/briancroner/Documents/GitHub/BDECAD/include/cad_chemistry_materials.hpp \
+  /Users/briancroner/Documents/GitHub/BDECAD/include/group12_crystal_fea.hpp \
   /Users/briancroner/Documents/GitHub/BDECAD/include/cad_physics_fea.hpp \
   /Users/briancroner/Documents/GitHub/BDECAD/include/cad_ddg_math.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/algorithm \
@@ -911,6 +910,8 @@ CMakeFiles/bdecad_cli.dir/src/bdecad_cli.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/__locale_dir/wbuffer_convert.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/cstdarg \
+  /Users/briancroner/Documents/GitHub/BDECAD/include/group12_crystal_manifold.hpp \
+  /Users/briancroner/Documents/GitHub/BDECAD/include/cad_chemistry_materials.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/unordered_set \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/functional \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/__functional/binary_negate.h \
@@ -1002,8 +1003,8 @@ CMakeFiles/bdecad_cli.dir/src/bdecad_cli.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/__filesystem/path_iterator.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/__filesystem/recursive_directory_iterator.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/__filesystem/u8path.h \
-  /Users/briancroner/Documents/GitHub/BDECAD/include/cad_science_exporter.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/iostream \
+  /Users/briancroner/Documents/GitHub/BDECAD/include/cad_science_exporter.hpp \
   /Users/briancroner/Documents/GitHub/BDECAD/include/fovea_cortical.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/span \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/__fwd/span.h \

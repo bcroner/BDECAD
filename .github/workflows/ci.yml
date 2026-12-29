@@ -24,6 +24,8 @@ jobs:
           ./test_cad_chemistry_materials
           ./test_halide_3sat_verifier
           ./test_group12_crystal_manifold
+          ./test_group12_crystal_fea
+          ./bdecad_cli --fea-halide-crystal CdI2 2 2 2
           ./bdecad_cli --export-halide-crystal CdI2 2 2 2 /tmp/ci_cdi2.bdb
           ./bdecad_cli --verify-science
           ./bdecad_cli --science-demo /tmp/ci_bdecad_demo.bdb
