@@ -32,7 +32,7 @@ foreach(TARGET_NAME bdecad_pilot bdecad_cli)
     endif()
 endforeach()
 
-foreach(SCI_TEST test_cad_ddg_math test_cad_physics_fea test_cad_chemistry_materials test_halide_3sat_verifier)
+foreach(SCI_TEST test_cad_ddg_math test_cad_physics_fea test_cad_chemistry_materials test_halide_3sat_verifier test_group12_crystal_manifold)
     add_executable(${SCI_TEST} tests/${SCI_TEST}.cpp)
     target_include_directories(${SCI_TEST} PRIVATE include)
 endforeach()

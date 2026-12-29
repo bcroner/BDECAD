@@ -1,3 +1,4 @@
+#include "group12_crystal_manifold.hpp"
 #include "cad_science_exporter.hpp"
 #include <string_view>
 #include "cad_ddg_math.hpp"
@@ -221,6 +222,29 @@ int main(int argc, char* argv[]) {
     if (argc >= 2 && std::string_view(argv[1]) == "--science-demo") {
         std::string out_path = (argc >= 3) ? argv[2] : "/tmp/bdecad_science_demo.bdb";
         return bdecad::science::run_science_demo_export(out_path);
+    }
+    if (argc >= 2 && std::string_view(argv[1]) == "--export-halide-crystal") {
+        if (argc < 7) {
+            std::cerr << "Usage: bdecad_cli --export-halide-crystal <Formula> <nx> <ny> <nz> <out.bdb>\n";
+            return 2;
+        }
+        bdecad::chemistry::Group12Metal m{};
+        bdecad::chemistry::Halogen x{};
+        if (!parse_group12_formula(argv[2], m, x)) {
+            std::cerr << "[ERROR] Unknown Group 12 dihalide formula: " << argv[2] << "\n";
+            return 2;
+        }
+        uint32_t nx = static_cast<uint32_t>(std::stoul(argv[3]));
+        uint32_t ny = static_cast<uint32_t>(std::stoul(argv[4]));
+        uint32_t nz = static_cast<uint32_t>(std::stoul(argv[5]));
+        std::string out_bdb = argv[6];
+        auto crystal = bdecad::chemistry::Group12CrystalManifoldBuilder::build_supercell(m, x, nx, ny, nz);
+        size_t bytes = bdecad::chemistry::Group12CrystalManifoldBuilder::export_to_briansdb(crystal, out_bdb);
+        std::cout << "[PASS] Exported " << crystal.formula << " (" << crystal.motif << ", CN="
+                  << static_cast<int>(crystal.coordination_number) << ") | Polyhedra=" << crystal.polyhedra_count
+                  << " | EulerChi=" << crystal.total_euler_chi << " | File=" << out_bdb
+                  << " (" << bytes << " bytes)\n";
+        return 0;
     }
     if (argc >= 2 && std::string_view(argv[1]) == "--audit-halide") {
         return run_audit_halide_cli(argc, argv);

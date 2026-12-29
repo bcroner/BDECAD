@@ -69,6 +69,7 @@ all: CMakeFiles/test_cad_ddg_math.dir/all
 all: CMakeFiles/test_cad_physics_fea.dir/all
 all: CMakeFiles/test_cad_chemistry_materials.dir/all
 all: CMakeFiles/test_halide_3sat_verifier.dir/all
+all: CMakeFiles/test_group12_crystal_manifold.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
@@ -78,6 +79,7 @@ codegen: CMakeFiles/test_cad_ddg_math.dir/codegen
 codegen: CMakeFiles/test_cad_physics_fea.dir/codegen
 codegen: CMakeFiles/test_cad_chemistry_materials.dir/codegen
 codegen: CMakeFiles/test_halide_3sat_verifier.dir/codegen
+codegen: CMakeFiles/test_group12_crystal_manifold.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -91,6 +93,7 @@ clean: CMakeFiles/test_cad_ddg_math.dir/clean
 clean: CMakeFiles/test_cad_physics_fea.dir/clean
 clean: CMakeFiles/test_cad_chemistry_materials.dir/clean
 clean: CMakeFiles/test_halide_3sat_verifier.dir/clean
+clean: CMakeFiles/test_group12_crystal_manifold.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -260,7 +263,7 @@ CMakeFiles/test_cad_chemistry_materials.dir/clean:
 CMakeFiles/test_halide_3sat_verifier.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_halide_3sat_verifier.dir/build.make CMakeFiles/test_halide_3sat_verifier.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_halide_3sat_verifier.dir/build.make CMakeFiles/test_halide_3sat_verifier.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles --progress-num=15,16 "Built target test_halide_3sat_verifier"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles --progress-num=17,18 "Built target test_halide_3sat_verifier"
 .PHONY : CMakeFiles/test_halide_3sat_verifier.dir/all
 
 # Build rule for subdir invocation for target.
@@ -277,13 +280,45 @@ test_halide_3sat_verifier: CMakeFiles/test_halide_3sat_verifier.dir/rule
 # codegen rule for target.
 CMakeFiles/test_halide_3sat_verifier.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_halide_3sat_verifier.dir/build.make CMakeFiles/test_halide_3sat_verifier.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles --progress-num=15,16 "Finished codegen for target test_halide_3sat_verifier"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles --progress-num=17,18 "Finished codegen for target test_halide_3sat_verifier"
 .PHONY : CMakeFiles/test_halide_3sat_verifier.dir/codegen
 
 # clean rule for target.
 CMakeFiles/test_halide_3sat_verifier.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_halide_3sat_verifier.dir/build.make CMakeFiles/test_halide_3sat_verifier.dir/clean
 .PHONY : CMakeFiles/test_halide_3sat_verifier.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_group12_crystal_manifold.dir
+
+# All Build rule for target.
+CMakeFiles/test_group12_crystal_manifold.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_group12_crystal_manifold.dir/build.make CMakeFiles/test_group12_crystal_manifold.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_group12_crystal_manifold.dir/build.make CMakeFiles/test_group12_crystal_manifold.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles --progress-num=15,16 "Built target test_group12_crystal_manifold"
+.PHONY : CMakeFiles/test_group12_crystal_manifold.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_group12_crystal_manifold.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_group12_crystal_manifold.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles 0
+.PHONY : CMakeFiles/test_group12_crystal_manifold.dir/rule
+
+# Convenience name for target.
+test_group12_crystal_manifold: CMakeFiles/test_group12_crystal_manifold.dir/rule
+.PHONY : test_group12_crystal_manifold
+
+# codegen rule for target.
+CMakeFiles/test_group12_crystal_manifold.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_group12_crystal_manifold.dir/build.make CMakeFiles/test_group12_crystal_manifold.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles --progress-num=15,16 "Finished codegen for target test_group12_crystal_manifold"
+.PHONY : CMakeFiles/test_group12_crystal_manifold.dir/codegen
+
+# clean rule for target.
+CMakeFiles/test_group12_crystal_manifold.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_group12_crystal_manifold.dir/build.make CMakeFiles/test_group12_crystal_manifold.dir/clean
+.PHONY : CMakeFiles/test_group12_crystal_manifold.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

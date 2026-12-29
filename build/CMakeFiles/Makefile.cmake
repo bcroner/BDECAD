@@ -62,4 +62,5 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/test_cad_physics_fea.dir/DependInfo.cmake"
   "CMakeFiles/test_cad_chemistry_materials.dir/DependInfo.cmake"
   "CMakeFiles/test_halide_3sat_verifier.dir/DependInfo.cmake"
+  "CMakeFiles/test_group12_crystal_manifold.dir/DependInfo.cmake"
   )

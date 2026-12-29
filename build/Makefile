@@ -194,6 +194,19 @@ test_halide_3sat_verifier/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_halide_3sat_verifier.dir/build.make CMakeFiles/test_halide_3sat_verifier.dir/build
 .PHONY : test_halide_3sat_verifier/fast
 
+#=============================================================================
+# Target rules for targets named test_group12_crystal_manifold
+
+# Build rule for target.
+test_group12_crystal_manifold: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_group12_crystal_manifold
+.PHONY : test_group12_crystal_manifold
+
+# fast build rule for target.
+test_group12_crystal_manifold/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_group12_crystal_manifold.dir/build.make CMakeFiles/test_group12_crystal_manifold.dir/build
+.PHONY : test_group12_crystal_manifold/fast
+
 Users/briancroner/Documents/GitHub/BriansDB/src/igdc_engine.o: Users/briancroner/Documents/GitHub/BriansDB/src/igdc_engine.cpp.o
 .PHONY : Users/briancroner/Documents/GitHub/BriansDB/src/igdc_engine.o
 
@@ -368,6 +381,30 @@ tests/test_cad_physics_fea.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cad_physics_fea.dir/build.make CMakeFiles/test_cad_physics_fea.dir/tests/test_cad_physics_fea.cpp.s
 .PHONY : tests/test_cad_physics_fea.cpp.s
 
+tests/test_group12_crystal_manifold.o: tests/test_group12_crystal_manifold.cpp.o
+.PHONY : tests/test_group12_crystal_manifold.o
+
+# target to build an object file
+tests/test_group12_crystal_manifold.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_group12_crystal_manifold.dir/build.make CMakeFiles/test_group12_crystal_manifold.dir/tests/test_group12_crystal_manifold.cpp.o
+.PHONY : tests/test_group12_crystal_manifold.cpp.o
+
+tests/test_group12_crystal_manifold.i: tests/test_group12_crystal_manifold.cpp.i
+.PHONY : tests/test_group12_crystal_manifold.i
+
+# target to preprocess a source file
+tests/test_group12_crystal_manifold.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_group12_crystal_manifold.dir/build.make CMakeFiles/test_group12_crystal_manifold.dir/tests/test_group12_crystal_manifold.cpp.i
+.PHONY : tests/test_group12_crystal_manifold.cpp.i
+
+tests/test_group12_crystal_manifold.s: tests/test_group12_crystal_manifold.cpp.s
+.PHONY : tests/test_group12_crystal_manifold.s
+
+# target to generate assembly for a file
+tests/test_group12_crystal_manifold.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_group12_crystal_manifold.dir/build.make CMakeFiles/test_group12_crystal_manifold.dir/tests/test_group12_crystal_manifold.cpp.s
+.PHONY : tests/test_group12_crystal_manifold.cpp.s
+
 tests/test_halide_3sat_verifier.o: tests/test_halide_3sat_verifier.cpp.o
 .PHONY : tests/test_halide_3sat_verifier.o
 
@@ -405,6 +442,7 @@ help:
 	@echo "... test_cad_chemistry_materials"
 	@echo "... test_cad_ddg_math"
 	@echo "... test_cad_physics_fea"
+	@echo "... test_group12_crystal_manifold"
 	@echo "... test_halide_3sat_verifier"
 	@echo "... Users/briancroner/Documents/GitHub/BriansDB/src/igdc_engine.o"
 	@echo "... Users/briancroner/Documents/GitHub/BriansDB/src/igdc_engine.i"
@@ -427,6 +465,9 @@ help:
 	@echo "... tests/test_cad_physics_fea.o"
 	@echo "... tests/test_cad_physics_fea.i"
 	@echo "... tests/test_cad_physics_fea.s"
+	@echo "... tests/test_group12_crystal_manifold.o"
+	@echo "... tests/test_group12_crystal_manifold.i"
+	@echo "... tests/test_group12_crystal_manifold.s"
 	@echo "... tests/test_halide_3sat_verifier.o"
 	@echo "... tests/test_halide_3sat_verifier.i"
 	@echo "... tests/test_halide_3sat_verifier.s"
