@@ -3,5 +3,6 @@
 /Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles/test_cad_ddg_math.dir
 /Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles/test_cad_physics_fea.dir
 /Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles/test_cad_chemistry_materials.dir
+/Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles/test_halide_3sat_verifier.dir
 /Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles/edit_cache.dir
 /Users/briancroner/Documents/GitHub/BDECAD/build/CMakeFiles/rebuild_cache.dir

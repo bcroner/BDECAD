@@ -938,6 +938,10 @@ CMakeFiles/bdecad_pilot.dir/src/bdecad_pilot.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/deque \
   /Users/briancroner/Documents/GitHub/BDECAD/include/brians_nand_runtime.hpp \
   /Users/briancroner/Documents/GitHub/BDECAD/include/spec_verifier_vm.hpp \
+  /Users/briancroner/Documents/GitHub/BDECAD/include/halide_3sat_verifier.hpp \
+  /Users/briancroner/Documents/GitHub/BDECAD/include/cad_chemistry_materials.hpp \
+  /Users/briancroner/Documents/GitHub/BDECAD/include/cad_physics_fea.hpp \
+  /Users/briancroner/Documents/GitHub/BDECAD/include/cad_ddg_math.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/sstream \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/__ostream/basic_ostream.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/__ostream/put_character_sequence.h \

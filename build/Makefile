@@ -181,6 +181,19 @@ test_cad_chemistry_materials/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cad_chemistry_materials.dir/build.make CMakeFiles/test_cad_chemistry_materials.dir/build
 .PHONY : test_cad_chemistry_materials/fast
 
+#=============================================================================
+# Target rules for targets named test_halide_3sat_verifier
+
+# Build rule for target.
+test_halide_3sat_verifier: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_halide_3sat_verifier
+.PHONY : test_halide_3sat_verifier
+
+# fast build rule for target.
+test_halide_3sat_verifier/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_halide_3sat_verifier.dir/build.make CMakeFiles/test_halide_3sat_verifier.dir/build
+.PHONY : test_halide_3sat_verifier/fast
+
 Users/briancroner/Documents/GitHub/BriansDB/src/igdc_engine.o: Users/briancroner/Documents/GitHub/BriansDB/src/igdc_engine.cpp.o
 .PHONY : Users/briancroner/Documents/GitHub/BriansDB/src/igdc_engine.o
 
@@ -355,6 +368,30 @@ tests/test_cad_physics_fea.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cad_physics_fea.dir/build.make CMakeFiles/test_cad_physics_fea.dir/tests/test_cad_physics_fea.cpp.s
 .PHONY : tests/test_cad_physics_fea.cpp.s
 
+tests/test_halide_3sat_verifier.o: tests/test_halide_3sat_verifier.cpp.o
+.PHONY : tests/test_halide_3sat_verifier.o
+
+# target to build an object file
+tests/test_halide_3sat_verifier.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_halide_3sat_verifier.dir/build.make CMakeFiles/test_halide_3sat_verifier.dir/tests/test_halide_3sat_verifier.cpp.o
+.PHONY : tests/test_halide_3sat_verifier.cpp.o
+
+tests/test_halide_3sat_verifier.i: tests/test_halide_3sat_verifier.cpp.i
+.PHONY : tests/test_halide_3sat_verifier.i
+
+# target to preprocess a source file
+tests/test_halide_3sat_verifier.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_halide_3sat_verifier.dir/build.make CMakeFiles/test_halide_3sat_verifier.dir/tests/test_halide_3sat_verifier.cpp.i
+.PHONY : tests/test_halide_3sat_verifier.cpp.i
+
+tests/test_halide_3sat_verifier.s: tests/test_halide_3sat_verifier.cpp.s
+.PHONY : tests/test_halide_3sat_verifier.s
+
+# target to generate assembly for a file
+tests/test_halide_3sat_verifier.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_halide_3sat_verifier.dir/build.make CMakeFiles/test_halide_3sat_verifier.dir/tests/test_halide_3sat_verifier.cpp.s
+.PHONY : tests/test_halide_3sat_verifier.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -368,6 +405,7 @@ help:
 	@echo "... test_cad_chemistry_materials"
 	@echo "... test_cad_ddg_math"
 	@echo "... test_cad_physics_fea"
+	@echo "... test_halide_3sat_verifier"
 	@echo "... Users/briancroner/Documents/GitHub/BriansDB/src/igdc_engine.o"
 	@echo "... Users/briancroner/Documents/GitHub/BriansDB/src/igdc_engine.i"
 	@echo "... Users/briancroner/Documents/GitHub/BriansDB/src/igdc_engine.s"
@@ -389,6 +427,9 @@ help:
 	@echo "... tests/test_cad_physics_fea.o"
 	@echo "... tests/test_cad_physics_fea.i"
 	@echo "... tests/test_cad_physics_fea.s"
+	@echo "... tests/test_halide_3sat_verifier.o"
+	@echo "... tests/test_halide_3sat_verifier.i"
+	@echo "... tests/test_halide_3sat_verifier.s"
 .PHONY : help
 
 

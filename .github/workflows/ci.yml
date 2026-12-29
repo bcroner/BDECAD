@@ -22,5 +22,6 @@ jobs:
           ./test_cad_ddg_math
           ./test_cad_physics_fea
           ./test_cad_chemistry_materials
+          ./test_halide_3sat_verifier
           ./bdecad_cli --verify-science
           ./bdecad_cli --science-demo /tmp/ci_bdecad_demo.bdb

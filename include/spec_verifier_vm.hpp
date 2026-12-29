@@ -1,5 +1,6 @@
 #pragma once
 
+#include "halide_3sat_verifier.hpp"
 #include <cmath>
 #include <cstdint>
 #include <sstream>
@@ -13,7 +14,7 @@ namespace bdecad::agsi {
 enum class RelOp : uint8_t { Ge, Le, Gt, Lt, Eq };
 
 struct SpecConstraint {
-    std::string hook_name; // CAD / physics hook variable (e.g., "rpm", "yield_mpa", "mass_kg")
+    std::string hook_name; // CAD / physics / chemistry hook variable
     RelOp op = RelOp::Ge;
     double target_val = 0.0;
 };
@@ -28,10 +29,6 @@ struct VerificationReport {
 // Formal LaTeX Specification Parser & Verification Virtual Machine
 class SpecVerifierVM {
 public:
-    // Parses LaTeX constraint lines such as:
-    //   \hook{rpm} \ge 600
-    //   \hook{yield_mpa} \ge 1450
-    //   \hook{mass_kg} \le 3.8
     void load_latex_spec(const std::string& latex_doc) {
         constraints_.clear();
         std::istringstream stream(latex_doc);
@@ -98,6 +95,24 @@ public:
 
         rep.all_passed = (rep.passed_count == rep.total_count);
         return rep;
+    }
+
+    // Evaluates a Group 12 Halide experimental claim via 3SAT/NAND proof and checks LaTeX spec hooks
+    VerificationReport verify_halide_claim(
+        bdecad::chemistry::Group12Metal m,
+        bdecad::chemistry::Halogen x,
+        double claimed_bond_length_angstrom,
+        double claimed_bond_angle_deg,
+        double claimed_dissociation_kj_mol,
+        uint8_t claimed_solid_cn,
+        HalideSatProofResult* out_proof = nullptr) const
+    {
+        auto proof = Halide3SatVerifier::verify_halide_claim_3sat(
+            m, x, claimed_bond_length_angstrom, claimed_bond_angle_deg,
+            claimed_dissociation_kj_mol, claimed_solid_cn);
+        auto hooks = Halide3SatVerifier::to_spec_hooks(proof);
+        if (out_proof) *out_proof = std::move(proof);
+        return verify_cad_hooks(hooks);
     }
 
     size_t constraint_count() const { return constraints_.size(); }

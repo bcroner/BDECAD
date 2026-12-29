@@ -1011,6 +1011,7 @@ CMakeFiles/bdecad_cli.dir/src/bdecad_cli.cpp.o: \
   /Users/briancroner/Documents/GitHub/BDECAD/include/state_graph_agi.hpp \
   /Users/briancroner/Documents/GitHub/BDECAD/include/brians_nand_runtime.hpp \
   /Users/briancroner/Documents/GitHub/BDECAD/include/spec_verifier_vm.hpp \
+  /Users/briancroner/Documents/GitHub/BDECAD/include/halide_3sat_verifier.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/c++/v1/sstream \
   /Users/briancroner/Documents/GitHub/BDECAD/include/cad_physics_sandbox.hpp \
   /Users/briancroner/Documents/GitHub/BDECAD/include/utility_synthesizer.hpp \
