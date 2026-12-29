@@ -123,12 +123,107 @@ void execute_prompt_pipeline(const std::string& prompt, CadAssembly4D& active_ca
     render_cad_viewport(active_cad, cur_frame);
 }
 
+
+bool parse_group12_formula(std::string_view formula,
+                           bdecad::chemistry::Group12Metal& out_m,
+                           bdecad::chemistry::Halogen& out_x) {
+    using namespace bdecad::chemistry;
+    if (formula == "ZnF2")  { out_m = Group12Metal::Zn; out_x = Halogen::F;  return true; }
+    if (formula == "ZnCl2") { out_m = Group12Metal::Zn; out_x = Halogen::Cl; return true; }
+    if (formula == "ZnBr2") { out_m = Group12Metal::Zn; out_x = Halogen::Br; return true; }
+    if (formula == "ZnI2")  { out_m = Group12Metal::Zn; out_x = Halogen::I;  return true; }
+    if (formula == "CdF2")  { out_m = Group12Metal::Cd; out_x = Halogen::F;  return true; }
+    if (formula == "CdCl2") { out_m = Group12Metal::Cd; out_x = Halogen::Cl; return true; }
+    if (formula == "CdBr2") { out_m = Group12Metal::Cd; out_x = Halogen::Br; return true; }
+    if (formula == "CdI2")  { out_m = Group12Metal::Cd; out_x = Halogen::I;  return true; }
+    if (formula == "HgF2")  { out_m = Group12Metal::Hg; out_x = Halogen::F;  return true; }
+    if (formula == "HgCl2") { out_m = Group12Metal::Hg; out_x = Halogen::Cl; return true; }
+    if (formula == "HgBr2") { out_m = Group12Metal::Hg; out_x = Halogen::Br; return true; }
+    if (formula == "HgI2")  { out_m = Group12Metal::Hg; out_x = Halogen::I;  return true; }
+    return false;
+}
+
+int run_audit_halide_cli(int argc, char* argv[]) {
+    using namespace bdecad::agsi;
+    using namespace bdecad::chemistry;
+
+    if (argc < 7) {
+        std::cerr << "Usage: bdecad_cli --audit-halide <Formula> <r_MX_angstrom> <angle_deg> <De_kj_mol> <solid_CN> [--dump-nand]\n"
+                  << "  Formulas: ZnF2, ZnCl2, ZnBr2, ZnI2, CdF2, CdCl2, CdBr2, CdI2, HgF2, HgCl2, HgBr2, HgI2\n";
+        return 2;
+    }
+
+    Group12Metal m{};
+    Halogen x{};
+    if (!parse_group12_formula(argv[2], m, x)) {
+        std::cerr << "[ERROR] Unknown Group 12 dihalide formula: " << argv[2] << "\n";
+        return 2;
+    }
+
+    const double r_mx   = std::stod(argv[3]);
+    const double angle  = std::stod(argv[4]);
+    const double de_kj  = std::stod(argv[5]);
+    const int cn_int    = std::stoi(argv[6]);
+    bool dump_nand      = false;
+    for (int i = 7; i < argc; ++i) {
+        if (std::string_view(argv[i]) == "--dump-nand") dump_nand = true;
+    }
+
+    auto model = MolecularAndMaterialsEngine::synthesize_group12_halide(m, x);
+    auto proof = Halide3SatVerifier::verify_halide_claim_3sat(
+        m, x, r_mx, angle, de_kj, static_cast<uint8_t>(cn_int), 12);
+
+    BriansNandRuntime nand_rt;
+    if (proof.sat_result.sat) {
+        for (size_t i = 0; i < proof.sat_result.assignment.size(); ++i) {
+            nand_rt.write_bit(kFirstVarAddr + i, proof.sat_result.assignment[i]);
+        }
+    }
+    auto rt_stats = nand_rt.execute(proof.sat_result.compiled_nand_checker);
+
+    std::cout << "=== BDECAD --audit-halide 3SAT & 320-bit NAND Verification ===\n"
+              << "Compound       : " << model.formula << " (First-principles r_MX="
+              << model.gas_bond_length_angstrom << " A, De=" << model.bond_dissociation_kj_mol
+              << " kJ/mol, CN=" << static_cast<int>(model.predicted_solid_cn) << ")\n"
+              << "Claimed Input  : r_MX=" << r_mx << " A | angle=" << angle
+              << " deg | De=" << de_kj << " kJ/mol | CN=" << cn_int << "\n"
+              << "3-CNF Clauses  : " << proof.clauses.size()
+              << " | 320-bit NAND Packets: " << proof.sat_result.compiled_nand_checker.size()
+              << " (wavefront_cycles=" << rt_stats.wavefront_cycles
+              << ", peak_width=" << rt_stats.peak_parallel_width << ")\n"
+              << "3SAT Verdict   : " << (proof.sat_result.sat ? "SAT [PHYSICALLY CONSISTENT]" : "UNSAT [CONTRADICTION DETECTED]") << "\n";
+
+    if (!proof.audit.flags.empty()) {
+        std::cout << "Contradiction Flags (" << proof.audit.flags.size() << "):\n";
+        for (const auto& fl : proof.audit.flags) {
+            std::cout << "  - " << fl << "\n";
+        }
+    }
+
+    if (dump_nand) {
+        std::cout << "--- BriansArch 320-bit NAND Packet Dump (" << proof.sat_result.compiled_nand_checker.size() << " packets) ---\n";
+        for (size_t idx = 0; idx < proof.sat_result.compiled_nand_checker.size(); ++idx) {
+            const auto& pkt = proof.sat_result.compiled_nand_checker[idx];
+            std::cout << "  PKT[" << idx << "] pid=" << pkt.pid
+                      << " l_addr=" << pkt.l_addr
+                      << " r_addr=" << pkt.r_addr
+                      << " wb_addr=" << pkt.wb_addr
+                      << " branch_ip=" << pkt.cond_branch_ip << "\n";
+        }
+    }
+
+    return proof.sat_result.sat ? 0 : 1;
+}
+
 } // namespace
 
 int main(int argc, char* argv[]) {
     if (argc >= 2 && std::string_view(argv[1]) == "--science-demo") {
         std::string out_path = (argc >= 3) ? argv[2] : "/tmp/bdecad_science_demo.bdb";
         return bdecad::science::run_science_demo_export(out_path);
+    }
+    if (argc >= 2 && std::string_view(argv[1]) == "--audit-halide") {
+        return run_audit_halide_cli(argc, argv);
     }
     if (argc >= 2 && std::string_view(argv[1]) == "--verify-science") {
         auto mat = bdecad::chemistry::MolecularAndMaterialsEngine::lookup_material("Ti-6Al-4V");
