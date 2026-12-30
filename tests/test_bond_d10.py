@@ -14,7 +14,7 @@ from chem.bond import (
 
 # Sub-closures occur exclusively at 30, 48, 80, 112 (width - 6 for width >= 18)
 subclosed = [m for m in range(1, 119) if is_subclosed(m)]
-assert subclosed ==, subclosed
+assert subclosed == list((30, 48, 80, 112)), subclosed
 
 # Closed noble-gas boundaries and sub-closures have 0 effective fill
 for m in (2, 10, 18, 36, 54, 86, 118, 30, 48, 80, 112):
@@ -26,9 +26,13 @@ assert isclose(effective_fill_d10(31), 1.0 / 6.0)
 assert isclose(effective_fill_d10(35), 5.0 / 6.0)
 assert isclose(effective_fill_d10(85), 5.0 / 6.0)
 
-# D10 matches D9 on non-closed pairs in levels 1..3
+# D10 matches D9 on open (non-closed) pairs in levels 1..3
 for a in range(2, 18):
+    if a in (2, 10):
+        continue
     for b in range(2, 18):
+        if b in (2, 10):
+            continue
         sa, sb = Species(a, 0), Species(b, 0)
         assert isclose(strength_d10(sa, sb), strength_d9(sa, sb)), (a, b)
 
