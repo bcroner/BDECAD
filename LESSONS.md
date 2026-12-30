@@ -41,3 +41,9 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 - A2: fuel_left = 1 - age/32 for every species (32 = widest level, an arbitrary draft constant). Hydrogen no longer ages fastest.
 - Checks: age 0 equals D3 over all mass pairs; H at age 1, 2, 16 pairs with mass 9 at 0.424, 0.410, 0.219 versus 0.4375 at age 0.
 - Open: the constant 32 is a guess; the right age scale is the user's to supply or a later fit to the user's own measurements.
+
+## Negative result N3: P001 failed
+- Test: 14 measured H-X dissociation energies (D298, kJ/mol; archived data file `diatomics_dipole_dissociation.csv`, positions 1,3,4,5,6,8,9,11,12,13,14,15,16,17) against the D3/A2 pairing. Pre-registered pass: Spearman rho >= 0.7. Got rho = -0.073.
+- Why (read after the fact, so exploratory): D3 is symmetric, rewarding both empty and full partners (peaks at fill 0.125 and 0.875). The measured strengths do not do that. Within each level they rise with the partner's fill (HF 570 > OH 430 > CH 338 > BeH 221 > LiH 238, NaH 186 < MgH 127 < AlH 288 < ... < HCl 431). Exploratory rho of D298 against partner fill alone = 0.848 (levels 1-2: 0.847, level 3: 0.964). This was computed on the data that failed P001, so it is a lead, not a result.
+- Learned: the "empty side meets full side" idea of D1 to D3 is wrong for hydrogen. Strength follows how full the partner's level is. The earlier worry S1 (H-H below H-Li) was a symptom of the same error.
+- Backtracked to: rule D4, pairing with hydrogen = the partner's fill. Tested on data not used to find it: see P002.

@@ -1,6 +1,6 @@
 # Prediction P001: ranking of partners for hydrogen (mass 1), masses 1 to 18, age 0
 
-Status: **PENDING** (no measurement yet; frozen before any comparison).
+Status: **FAILED** (tested 2026-12-30 against 14 measured H-X dissociation energies, ladder positions 1 to 17: Spearman rho = -0.073, n = 14, needed 0.7). Closed-level pairs (positions 2, 10, 18) have no measured value and were not tested.
 Rules used: A2 (fuel left = 1 - age/32) times D3 (empty side meets full side), closed levels pair at 0. Code at commit `9867d0e` (`chem/bond.py`, `pairing_aged_a2`).
 
 ## Predicted ranking (strongest pairing first)
