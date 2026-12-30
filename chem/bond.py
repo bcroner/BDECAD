@@ -62,3 +62,10 @@ def strength_d6(a: Species, b: Species) -> float:
     (fill_a * fill_b) / (level_a * level_b). Age 0 only; closed levels give strength by the same formula (no zeroing)."""
     from .ladder import level
     return (fraction(a.mass) * fraction(b.mass)) / (level(a.mass) * level(b.mass))
+
+
+def strength_d7(a: Species, b: Species) -> float:
+    """D7 (non-hydrogen pairs): fills that complement each other (sum to one), divided by the product of levels."""
+    from .ladder import level
+    comp = 1.0 - abs(fraction(a.mass) + fraction(b.mass) - 1.0)
+    return comp / (level(a.mass) * level(b.mass))
