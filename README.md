@@ -24,5 +24,11 @@ The previous work is kept, unchanged:
 ## License
 GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later). See `LICENSE`.
 
+## Honest status (2026-12-30)
+- Built: the age ladder and draft bond rules (`chem/`), a one-command test runner, a lessons log (`LESSONS.md`).
+- Tested against measured data: two registered predictions, **both failed** (P001: rho -0.073, n 14; P002: rho 0.872 vs 0.9 needed, n 5). See `predictions/` and `LESSONS.md`.
+- Not tested yet: the level-penalty rule (D5), which only fits data already seen; nothing here has been tested in the physical world.
+- Not established: the model's premises. They are the author's starting points, and the tests above are what will confirm or refute them.
+
 ## Run the tests
 `python3 run_tests.py`
