@@ -11,6 +11,8 @@ int main() {
         \hook{halide_sat} = 1
         \hook{halide_flag_count} = 0
         \hook{halide_nand_packets} \ge 10
+        \hook{ladder_metal_subclosed} = 1
+        \hook{ladder_d10_strength} = 0
     )");
 
     // 1. All 12 first-principles Group 12 dihalides must compile to NAND netlists & prove SAT
@@ -30,6 +32,8 @@ int main() {
                 &proof);
 
             assert(proof.sat_result.sat == true);
+            assert(proof.ladder_metal_subclosed == true);
+            assert(proof.ladder_d10_strength == 0.0);
             assert(proof.audit.flags.empty());
             assert(!proof.sat_result.compiled_nand_checker.empty());
             assert(rep.all_passed);

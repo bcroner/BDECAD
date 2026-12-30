@@ -21,6 +21,8 @@ struct CrystalManifoldExport {
     uint8_t     coordination_number = 0;
     uint32_t    polyhedra_count = 0;
     double      total_euler_chi = 0.0;
+    double      ladder_d10_strength = 0.0;
+    bool        metal_subclosed = false;
     CadManifold manifold;
 };
 

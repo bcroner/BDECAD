@@ -37,6 +37,9 @@ int main() {
     ifs.close();
     std::remove(tmp_bdb.c_str());
 
+    assert(zncl2.metal_subclosed && zncl2.ladder_d10_strength == 0.0);
+    assert(cdi2.metal_subclosed && cdi2.ladder_d10_strength == 0.0);
+    assert(hgcl2.metal_subclosed && hgcl2.ladder_d10_strength == 0.0);
     std::cout << "[PASS] Group12CrystalManifoldBuilder: ZnCl4 (chi=8), CdI2 (chi=16), HgCl2 (chi=12) & BDB1 export verified.\n";
     return 0;
 }

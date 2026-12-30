@@ -14,6 +14,8 @@ struct HalideSatProofResult {
     SatSolveResult                       sat_result;
     std::vector<Clause3CNF>              clauses;
     uint64_t                             master_sat_nand_addr = kConstFalseAddr;
+    double                               ladder_d10_strength = 0.0;
+    bool                                 ladder_metal_subclosed = false;
 };
 
 // Compiles Group 12 Halide Physical & Geometric Invariants into 3-CNF Clauses & 320-bit NAND Netlists
@@ -25,7 +27,7 @@ struct HalideSatProofResult {
 //   v4 (addr 6): MASTER_PHYSICAL_CONSISTENCY_WITNESS
 class Halide3SatVerifier {
 public:
-    static constexpr size_t kNumHalideVars = 5;
+    static constexpr size_t kNumHalideVars = 6;
 
     static Clause3CNF make_unit_clause(uint64_t var_addr, bool negated) noexcept {
         Clause3CNF c{};
@@ -65,7 +67,8 @@ public:
         constexpr uint64_t v_angle  = kFirstVarAddr + 1;
         constexpr uint64_t v_thermo = kFirstVarAddr + 2;
         constexpr uint64_t v_pack   = kFirstVarAddr + 3;
-        constexpr uint64_t v_master = kFirstVarAddr + 4;
+        constexpr uint64_t v_ladder = kFirstVarAddr + 4;
+        constexpr uint64_t v_master = kFirstVarAddr + 5;
 
         std::vector<Clause3CNF> clauses;
         clauses.reserve(12);
@@ -75,11 +78,13 @@ public:
         clauses.push_back(make_unit_clause(v_angle,  false));
         clauses.push_back(make_unit_clause(v_thermo, false));
         clauses.push_back(make_unit_clause(v_pack,   false));
+        clauses.push_back(make_unit_clause(v_ladder, false));
         clauses.push_back(make_unit_clause(v_master, false));
 
         // 2. Master consistency implication: (v_master -> v_bond) ^ ... encoded in 3-CNF
         clauses.push_back(make_3clause(Literal{v_master, true}, Literal{v_bond, false},   Literal{v_angle, false},  3));
         clauses.push_back(make_3clause(Literal{v_master, true}, Literal{v_thermo, false}, Literal{v_pack, false},   3));
+        clauses.push_back(make_3clause(Literal{v_master, true}, Literal{v_ladder, false}, Literal{v_bond, false},   3));
 
         // 3. Inject empirical contradiction unit clauses (~v_k v FALSE v FALSE) for each flagged anomaly
         for (const auto& flag : audit.flags) {
@@ -94,6 +99,17 @@ public:
             }
         }
 
+        // 3b. Evaluate AgeLadder & validated Rule D10 sub-closure invariants
+        const uint8_t m_mass = static_cast<uint8_t>(m);
+        const uint8_t x_mass = static_cast<uint8_t>(x);
+        const bool subclosed = AgeLadder::is_subclosed(m_mass);
+        const double d10_val = AgeLadder::strength_d10({m_mass, 0}, {x_mass, 0});
+        if (!subclosed || d10_val != 0.0 || !AgeLadder::can_fuse({m_mass, 0})) {
+            audit.passed = false;
+            audit.flags.push_back("AGE_LADDER_D10_VIOLATION: Group 12 metal must sit at inner sub-closure (width - 6).");
+            clauses.push_back(make_unit_clause(v_ladder, true));
+        }
+
         // 4. Solve via DPLL/CDCL & compile hardware 320-bit NAND verification circuit
         SatSolveResult sat_res = Brians3SatSolver::solve(clauses, kNumHalideVars, pid);
         uint64_t next_addr = kFirstVarAddr + kNumHalideVars;
@@ -104,7 +120,9 @@ public:
             .audit = std::move(audit),
             .sat_result = std::move(sat_res),
             .clauses = std::move(clauses),
-            .master_sat_nand_addr = master_bit
+            .master_sat_nand_addr = master_bit,
+            .ladder_d10_strength = d10_val,
+            .ladder_metal_subclosed = subclosed
         };
     }
 
@@ -116,7 +134,9 @@ public:
             {"halide_sat",          proof.sat_result.sat ? 1.0 : 0.0},
             {"halide_flag_count",   static_cast<double>(proof.audit.flags.size())},
             {"halide_clause_count", static_cast<double>(proof.clauses.size())},
-            {"halide_nand_packets", static_cast<double>(proof.sat_result.compiled_nand_checker.size())}
+            {"halide_nand_packets",    static_cast<double>(proof.sat_result.compiled_nand_checker.size())},
+            {"ladder_d10_strength",    proof.ladder_d10_strength},
+            {"ladder_metal_subclosed", proof.ladder_metal_subclosed ? 1.0 : 0.0}
         };
     }
 };
