@@ -31,3 +31,8 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 ## Draft A1 (age) and surprise S2
 - A1: fuel_left = 1 - age/width (whole steps), pairing_aged = D3 x fuel_left(a) x fuel_left(b). Age 0 equals D3 exactly; pairing never rises with age (checked over all 118x118 mass pairs, ages 0..3).
 - S2: H has a level only 2 wide, so one step of age halves it and two steps spend it, while mass 55 lasts 32 steps. Learned: normalizing age by level width makes the lightest species age fastest. Open: should age be measured in steps of the whole ladder, or per species?
+
+## Correction C1 (closed levels)
+- The user's rule: only hydrogen (mass 1) cannot burn by fusion; it does only the first level of fission.
+- D2's "closed levels pair at 0" (my assumption behind N1) would stop He and every noble-gas mass from reacting at all. That contradicts the rule.
+- Fix: `can_fuse(s)` is true for every mass above 1, kept separate from pairing. D2/D3's closure zeroing is bonding only and remains my unconfirmed assumption: to be dropped or kept after we see what it does to noble-gas masses.

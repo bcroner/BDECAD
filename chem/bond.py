@@ -38,3 +38,8 @@ def fuel_left(s: Species) -> float:
 def pairing_aged(a: Species, b: Species) -> float:
     """D3 scaled by the fuel left in both cores (age 0 gives plain D3)."""
     return pairing_d3(a, b) * fuel_left(a) * fuel_left(b)
+
+
+def can_fuse(s: Species) -> bool:
+    """Surface fusion with hydrogen fuel. Only mass 1 cannot: it does only the first level of fission."""
+    return s.mass > 1
