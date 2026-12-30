@@ -1,6 +1,6 @@
 # Prediction P002: hydrogen bond strength follows the partner's level fill (rule D4)
 
-Status: **PENDING** (frozen before the test is run).
+Status: **FAILED by the registered threshold** (tested 2026-12-30: Spearman rho = 0.872, n = 5, needed 0.9). Registration slip: the fill values in the table above were mis-typed by hand (CrH 0.2778, GaH 0.6667, GeH 0.7222 should be 0.3333, 0.7222, 0.7778). The predicted order was unaffected and the test used the code's values.
 Rule D4: strength ordering of H-X follows f(X), the share of its ladder level that X fills (position in level / level width). No other term.
 Derived from: the seen failure of P001 on ladder positions 1 to 17. Not derived from the data below.
 

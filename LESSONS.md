@@ -47,3 +47,10 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 - Why (read after the fact, so exploratory): D3 is symmetric, rewarding both empty and full partners (peaks at fill 0.125 and 0.875). The measured strengths do not do that. Within each level they rise with the partner's fill (HF 570 > OH 430 > CH 338 > BeH 221 > LiH 238, NaH 186 < MgH 127 < AlH 288 < ... < HCl 431). Exploratory rho of D298 against partner fill alone = 0.848 (levels 1-2: 0.847, level 3: 0.964). This was computed on the data that failed P001, so it is a lead, not a result.
 - Learned: the "empty side meets full side" idea of D1 to D3 is wrong for hydrogen. Strength follows how full the partner's level is. The earlier worry S1 (H-H below H-Li) was a symptom of the same error.
 - Backtracked to: rule D4, pairing with hydrogen = the partner's fill. Tested on data not used to find it: see P002.
+
+## Negative result N4: P002 failed narrowly
+- Test: rule D4 (strength follows partner fill) on 5 held-out hydrides (CrH, GaH, GeH, HBr, HI). Registered pass: rho >= 0.9. Got rho = 0.872 (n = 5).
+- Where it missed: GaH and GeH are nearly equal measured (265.9 vs 263.2) but D4 puts GeH above GaH, and HI (298) sits well below HBr (366) though D4 ties them.
+- Our own slip: the fill values typed into the registration were wrong for three molecules. The prediction order was unchanged and the test used code, but the table is marked. Learned: generate registration tables from code, not by hand.
+- Learned about the model: fill alone orders hydrides well within a level (rho 0.85 to 0.96 in-sample) and mostly across levels, but misses a period effect: for the same fill, the heavier partner binds H less (HI < HBr). That points to adding a term for which level the partner is in.
+- Next: guess D5 = fill plus a level penalty, register it on new data before testing. n = 5 was small, so a larger held-out set is needed; this fail is not strong evidence against D4.
