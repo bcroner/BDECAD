@@ -16,3 +16,9 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 - D2 makes H's best partners the half-filled masses only (1, 6, 14, 27, 45, 70, 102).
 - Learned: H sits at f = 0.5 because its level is only 2 wide, so "complement" means "half-full partner".
   That may be an artifact of the width-2 level, not a feature. Open: does mass 1, the hard floor, need its own rule?
+
+## Negative result N2 (remedy for S1 by moving H's fill)
+- Tried: give mass 1 a different fill f_H (0 or 1) instead of 0.5 under D2.
+- Result: f_H = 1 makes H inert (fails). f_H = 0 gives H-H = 0 (H2 cannot form) though H then favors fuller partners (H with mass 9: 0.875).
+- Learned: the form "1 - |f_a + f_b - 1|" forces H-H to need f = 0.5 and cannot make H pair with both empty and full partners. The fix is in the form of the rule, not in H's number.
+  Next: try a D3 form where pairing does not require the two fills to sum to one (candidates: product of an empty-side and a full-side term).
