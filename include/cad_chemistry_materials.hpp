@@ -80,6 +80,90 @@ struct HalideAuditReport {
     std::vector<std::string> flags;
 };
 
+struct LadderSpecies {
+    uint8_t mass; // 1..118 on the noble-gas age ladder
+    uint32_t age = 0;
+};
+
+class AgeLadder {
+public:
+    static constexpr std::array<uint8_t, 8> BOUNDARIES = {0, 2, 10, 18, 36, 54, 86, 118};
+    static constexpr uint8_t MIN_MASS = 1;
+    static constexpr uint32_t AGE_SCALE = 32;
+
+    [[nodiscard]] static constexpr uint8_t level(uint8_t mass) {
+        if (mass < MIN_MASS || mass > BOUNDARIES.back()) {
+            throw std::out_of_range("AgeLadder: mass must be in [1, 118]");
+        }
+        for (uint8_t i = 1; i < BOUNDARIES.size(); ++i) {
+            if (mass <= BOUNDARIES[i]) return i;
+        }
+        return 7;
+    }
+
+    [[nodiscard]] static constexpr uint8_t width(uint8_t mass) {
+        uint8_t i = level(mass);
+        return static_cast<uint8_t>(BOUNDARIES[i] - BOUNDARIES[i - 1]);
+    }
+
+    [[nodiscard]] static constexpr uint8_t position(uint8_t mass) {
+        uint8_t i = level(mass);
+        return static_cast<uint8_t>(mass - BOUNDARIES[i - 1]);
+    }
+
+    [[nodiscard]] static constexpr double fraction(uint8_t mass) {
+        return static_cast<double>(position(mass)) / static_cast<double>(width(mass));
+    }
+
+    [[nodiscard]] static constexpr bool can_fuse(LadderSpecies s) {
+        return s.mass > MIN_MASS;
+    }
+
+    [[nodiscard]] static constexpr bool is_closed(uint8_t mass) {
+        return position(mass) == width(mass);
+    }
+
+    [[nodiscard]] static constexpr bool is_subclosed(uint8_t mass) {
+        uint8_t w = width(mass);
+        return w >= 18 && position(mass) == static_cast<uint8_t>(w - 6);
+    }
+
+    // Validated Rule D10 (P009 & P010 passed): zero at closed noble-gas boundaries (2,10,18,36,54,86,118)
+    // and inner sub-closures at width - 6 (30,48,80,112), restarting a 6-slot outer sub-level above width - 6.
+    [[nodiscard]] static constexpr double effective_fill_d10(uint8_t mass) {
+        uint8_t w = width(mass);
+        uint8_t p = position(mass);
+        if (p == w) return 0.0;
+        if (w >= 18) {
+            uint8_t sub_cap = static_cast<uint8_t>(w - 6);
+            if (p == sub_cap) return 0.0;
+            if (p > sub_cap) return static_cast<double>(p - sub_cap) / 6.0;
+        }
+        return fraction(mass);
+    }
+
+    [[nodiscard]] static constexpr double fuel_left_a2(LadderSpecies s) {
+        if (s.age >= AGE_SCALE) return 0.0;
+        return 1.0 - static_cast<double>(s.age) / static_cast<double>(AGE_SCALE);
+    }
+
+    [[nodiscard]] static constexpr double strength_d10_hydrogen(LadderSpecies partner) {
+        return effective_fill_d10(partner.mass) / static_cast<double>(level(partner.mass));
+    }
+
+    [[nodiscard]] static constexpr double strength_d10(LadderSpecies a, LadderSpecies b) {
+        double fa = effective_fill_d10(a.mass);
+        double fb = effective_fill_d10(b.mass);
+        if (fa == 0.0 || fb == 0.0) return 0.0;
+        double comp = 1.0 - std::abs(fa + fb - 1.0);
+        return comp * (fa / static_cast<double>(level(a.mass)) + fb / static_cast<double>(level(b.mass)));
+    }
+
+    [[nodiscard]] static constexpr double strength_d10_aged(LadderSpecies a, LadderSpecies b) {
+        return strength_d10(a, b) * fuel_left_a2(a) * fuel_left_a2(b);
+    }
+};
+
 class MolecularAndMaterialsEngine {
 public:
     [[nodiscard]] static double compute_energy_and_gradients(

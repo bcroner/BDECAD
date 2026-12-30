@@ -64,6 +64,25 @@ int main() {
     assert(sic.melting_point_k == 3003.0);
     assert(sic.structural_props.youngs_modulus_pa == 410.0e9);
 
+    // 5. Verify AgeLadder & validated Rule D10 (P009 & P010) parity with Python kernel
+    assert(!AgeLadder::can_fuse({1, 0}) && AgeLadder::can_fuse({2, 0}));
+    for (uint8_t m : {2, 10, 18, 36, 54, 86, 118}) {
+        assert(AgeLadder::is_closed(m));
+        assert(AgeLadder::effective_fill_d10(m) == 0.0);
+        assert(AgeLadder::strength_d10({m, 0}, {9, 0}) == 0.0);
+    }
+    for (uint8_t m : {30, 48, 80, 112}) {
+        assert(AgeLadder::is_subclosed(m));
+        assert(AgeLadder::effective_fill_d10(m) == 0.0);
+        assert(AgeLadder::strength_d10_hydrogen({m, 0}) == 0.0);
+    }
+    assert(std::fabs(AgeLadder::effective_fill_d10(31) - (1.0 / 6.0)) < 1e-12);
+    assert(std::fabs(AgeLadder::effective_fill_d10(35) - (5.0 / 6.0)) < 1e-12);
+    // Li (3) + O (8): fills 1/8 and 6/8 on level 2 -> comp=0.875, strength = 0.875 * (0.125/2 + 0.75/2)
+    double li_o = AgeLadder::strength_d10({3, 0}, {8, 0});
+    assert(std::fabs(li_o - 0.875 * (0.125 / 2.0 + 0.75 / 2.0)) < 1e-12);
+    assert(AgeLadder::strength_d10_aged({3, 32}, {8, 0}) == 0.0);
+
     std::cout << "[PASS] BDECAD Track 3: Group 12 halides, analytical Morse relaxation & fraud auditor verified.\n";
     return 0;
 }
