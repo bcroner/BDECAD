@@ -18,3 +18,6 @@ Status: **PASSED** (tested 2026-12-30, n_rg = 20 in `data/p010_noble_gas_rows.cs
   1. Median measured dissociation energy of closed-level pairs (`Rg-X` and `Rg-Rg`) is `<= 15 kJ/mol` (at least an order of magnitude below the open-level median `~250 kJ/mol`), AND
   2. Across the combined dataset of open-level pairs (`data/p007_rows.csv`) plus the selected closed-level pairs, `Spearman rho(strength_d10, D298) > Spearman rho(strength_d9, D298)` by at least `+0.03`.
 - **Fail:** Otherwise (e.g., if `Rg-X` rows in Luo CRC Table 1 contain strongly bound excimer/halide species such as `XeF` or `XeO` that correlate better with unzeroed `strength_d9` than with `0.0`).
+
+## Audit note (2026-12-30)
+`data/p010_noble_gas_rows.csv` is unsourced (it says NIST/CRC with no fetch; several rows differ from the Luo table by factors of 2 to 12). Re-run with 51 noble-gas pairs read from the Luo table (`data/noble_gas_luo_rows.csv`): median 5.158 kJ/mol; combined rho D10 zeroing 0.732 vs D9 unzeroed 0.600, gain +0.132. The conclusion holds, but it is close to a known fact. See `AUDIT_2026-12-30.md`.

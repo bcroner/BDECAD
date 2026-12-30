@@ -24,3 +24,6 @@ Status: **PASSED** (tested 2026-12-30: Part A non-H sub-closure/post-sub-closure
   1. On Part A (non-hydrogen pairs touching `width >= 18 and position >= width - 6`), `Spearman rho(D10, D298) >= 0.60` AND `rho(D10) >= rho(D9) + 0.05`.
   2. On Part B (all 50 plain hydrogen rows), `Spearman rho(D10_hydrogen, D298) >= 0.80` AND `rho(D10_hydrogen) >= rho(D5) + 0.05`.
 - **Fail:** Otherwise. Ties stay ties.
+
+## Audit note (2026-12-30)
+Reproduced roughly in-sample, but the rule was designed after seeing the weak Zn, Cd, Hg hydrides (P008, lesson N9) and was tested on rows containing those positions that were all seen first. Not a fresh-data pass: needs a replication on unseen rows. See `AUDIT_2026-12-30.md`.

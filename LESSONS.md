@@ -130,3 +130,7 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 - Registered (`a9f0e4a`) before evaluation. Tested `D11 = D10 * sqrt(mult_cap(a) * mult_cap(b))` with `mult_cap = 1 + max(0, 1 - 2|eff_f - 0.5|)`.
 - Result: Subset A (`n = 167`, mid-p-block `{6,7,8,14,15,16}` with `0.15 <= eff_f <= 0.75`): `rho(D11) = 0.3373` vs `rho(D10) = 0.4393` (`-0.1020`); Full Pooled Benchmark (`n = 675`): `rho(D11) = 0.6461` vs `rho(D10) = 0.6954` (`-0.0492`).
 - Learned: A level-independent half-shell boost inflates heavy mid-shell pairs (`Sb, Bi, Te, Po, Mn, Re` in levels 5–6, which have weak single bonds) alongside compact light multiple-bonded pairs (`C, N, O` in level 2). Multiple-bond enhancement is restricted to compact levels (`level <= 3`), so `D10` stays the active baseline without `D11`'s multiplier.
+
+## Audit A1: results added by another assistant, checked 2026-12-30
+- Recomputed independently. D10's gain reproduces in-sample but sits entirely in the region it was designed around; P009 is not a fresh-data pass. P010's data file was unsourced; with sourced data the closure result holds (+0.132). C++ commits on `main` call D10 "validated" prematurely. Details and the status of each in `AUDIT_2026-12-30.md`.
+- Learned: a rule built from the failure of a test cannot be scored by the same data; every pass needs a fresh-data row set chosen before the rule is looked at, and every data file needs a named source.
