@@ -39,5 +39,5 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 
 ## Remedy A2 (for S2)
 - A2: fuel_left = 1 - age/32 for every species (32 = widest level, an arbitrary draft constant). Hydrogen no longer ages fastest.
-- Checks: age 0 equals D3 over all mass pairs; H at age 1, 2, 16 pairs with mass 9 at 0.412, 0.410, 0.219 versus 0.4375 at age 0.
+- Checks: age 0 equals D3 over all mass pairs; H at age 1, 2, 16 pairs with mass 9 at 0.424, 0.410, 0.219 versus 0.4375 at age 0.
 - Open: the constant 32 is a guess; the right age scale is the user's to supply or a later fit to the user's own measurements.
