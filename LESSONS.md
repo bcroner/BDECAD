@@ -54,3 +54,10 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 - Our own slip: the fill values typed into the registration were wrong for three molecules. The prediction order was unchanged and the test used code, but the table is marked. Learned: generate registration tables from code, not by hand.
 - Learned about the model: fill alone orders hydrides well within a level (rho 0.85 to 0.96 in-sample) and mostly across levels, but misses a period effect: for the same fill, the heavier partner binds H less (HI < HBr). That points to adding a term for which level the partner is in.
 - Next: guess D5 = fill plus a level penalty, register it on new data before testing. n = 5 was small, so a larger held-out set is needed; this fail is not strong evidence against D4.
+
+## Exploratory E1 (not a registered test; data already seen)
+- D5 guess: strength follows fill divided by the partner's level number (strength ~ f / level). Chosen after seeing the 19 hydrides tested so far, so the numbers below are in-sample.
+- In-sample over those 19 hydrides (D298): D4 (fill alone) rho = 0.695, D5 (fill / level) rho = 0.921.
+- 3d-block neutral hydrides ScH to CuH (position 21 to 29), D0 in kcal/mol from the PMC2673190 Table 5 values (ScH 47.5, TiH 48.0, VH 49.1, CrH 44.5, MnH 29.3, FeH 36.6, CoH 45.8, NiH 58.7, CuH 60.8). Values were visible before the rule was applied, so this is exploratory. The fill rule predicts a steady rise; measured values dip at MnH and FeH. rho = 0.25 (n = 9).
+- Learned: fill-based rules fail inside the long level (3d block): the strength dips mid-level. Either the long level has sub-structure (a half-way point where the pattern restarts) or D5 is right only for the short levels. This is a lead for the next rule.
+- Next: register D5 for the short-level hydrides (positions 1 to 17) plus a separate guess for the 18-wide level, and test both on new hydrides not yet seen (group-2 and p-block hydrides of levels 4 and 5, from a source that names the measured values).
