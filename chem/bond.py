@@ -89,3 +89,50 @@ def strength_d9(a: Species, b: Species) -> float:
     fa, fb = fraction(a.mass), fraction(b.mass)
     comp = 1.0 - abs(fa + fb - 1.0)
     return comp * (fa / level(a.mass) + fb / level(b.mass))
+
+
+def is_subclosed(mass: int) -> bool:
+    """True when an inner sub-level closes 6 steps before the level boundary (width >= 18):
+    positions 30, 48, 80, 112 (Zn, Cd, Hg, Cn) in ladder terms, with no element labels."""
+    from .ladder import width, position
+    w = width(mass)
+    return w >= 18 and position(mass) == w - 6
+
+
+def effective_fill_d10(mass: int) -> float:
+    """D10 effective fill:
+    - Noble-gas closure (position == width): 0.0 (closed level).
+    - Inner sub-closure (width >= 18 and position == width - 6): 0.0 (closed sub-level).
+    - Outer 6-slot sub-level (width >= 18 and position > width - 6): (position - (width - 6)) / 6.
+    - Otherwise: standard ladder fraction(mass)."""
+    from .ladder import width, position, fraction
+    w = width(mass)
+    p = position(mass)
+    if p == w:
+        return 0.0
+    if w >= 18:
+        sub_cap = w - 6
+        if p == sub_cap:
+            return 0.0
+        if p > sub_cap:
+            return (p - sub_cap) / 6.0
+    return fraction(mass)
+
+
+def strength_d10_hydrogen(partner: Species) -> float:
+    """D10 for hydrogen (mass 1) with partner: effective_fill_d10(partner) / level(partner)."""
+    from .ladder import level
+    return effective_fill_d10(partner.mass) / level(partner.mass)
+
+
+def strength_d10(a: Species, b: Species) -> float:
+    """D10 for non-hydrogen pairs:
+    comp * (eff_f_a / level_a + eff_f_b / level_b), with comp = 1 - |eff_f_a + eff_f_b - 1|.
+    Matches D9 on levels 1..3 and early levels 4..6, while zeroing closed levels and sub-closures."""
+    from .ladder import level
+    fa = effective_fill_d10(a.mass)
+    fb = effective_fill_d10(b.mass)
+    if fa == 0.0 or fb == 0.0:
+        return 0.0
+    comp = 1.0 - abs(fa + fb - 1.0)
+    return comp * (fa / level(a.mass) + fb / level(b.mass))
