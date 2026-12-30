@@ -68,3 +68,10 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 - Spearman rho against the NBS values: D3 -0.086 (all 15; 0.385 on the 7 at positions up to 17), D4 0.548 (all; 0.655, 0.85), D5 0.921 (all 15; 0.893 on 7 at positions up to 17; 0.905 on 8 above position 18).
 - Learned: (1) D3's failure reproduces on a second source. (2) D5 (fill divided by level number) holds up on data it was not tuned on, including heavy partners, though not yet by a registered threshold. (3) Sources disagree: NBS gives GeH 318 and SiH 310 where the archived Luo-derived values were 263.2 and 293.3, and GaH 272 vs 265.9. That could change P002's GaH/GeH order, so source uncertainty of 20 to 50 kJ/mol is real. (4) The 3d block (ScH to CuH) is still unexplained by D5.
 - Next: register D5 with a threshold for hydrides not yet seen (and for the 3d block with a separate rule), after the data files are checked against the page images.
+
+## Negative result N5: P003 failed (rule D6 for non-hydrogen pairs)
+- Registered before any non-hydrogen value was seen (`c93f854`). Test: 138 non-hydrogen diatomics from NSRDS-NBS 31 (D0, kJ/mol), parsed by code. Pass: rho >= 0.5. Got rho = 0.123.
+- The two parts of D6 pull in opposite directions: level product alone gives rho = 0.478 (heavier pairs bind less), the fill product alone gives rho = -0.315.
+- Learned: the "fill" half of D6 hurts. The fill rule that worked for hydrogen (strength rises with the partner's fill) does not generalize by multiplying the two fills. Either hydrogen is special (its own level is only 2 wide, fill 0.5) or the right fill term for two big partners is different (for example, matching or complementary fills).
+- Parsing caveat: the rows come from OCR'd text; heteronuclear/homonuclear mix, some D0 values may be 298 K, and element-order matches the ladder position (atomic order) used for the old data.
+- Next (exploratory, in-sample, will be marked as such): try other fill forms on these 138 and on the 15 hydrides together, then register the best on data not yet seen.

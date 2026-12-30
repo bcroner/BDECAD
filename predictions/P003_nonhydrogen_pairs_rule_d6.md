@@ -1,6 +1,6 @@
 # Prediction P003: rule D6 for pairs that do not include hydrogen
 
-Status: **PENDING** (frozen before any non-hydrogen value is looked at).
+Status: **FAILED** (tested 2026-12-30: Spearman rho = 0.123, n = 138 non-hydrogen diatomics from NSRDS-NBS 31; needed 0.5). Parse: 138 kept; dropped 18 hydrogen, 4 polyatomic, 4 bounds, 8 without a plain value. Baselines reported: fill product alone -0.315; level product alone 0.478.
 Rule D6: strength ordering of A-B follows (fill_A x fill_B) / (level_A x level_B), with fill and level taken from each partner's ladder position (see `chem/bond.py`, `strength_d6`). It reduces to D5's ordering for hydrogen. No fitted parameters.
 
 ## Disclosure
