@@ -1,6 +1,6 @@
 # Prediction P011: rule D11 (half-shell multiple-bond capacity) on light p-block (C, N, O) and early d-block pairs
 
-Status: **REGISTERED** (2026-12-30, before any new data or parameter evaluation is run).
+Status: **FAILED** (tested 2026-12-30: Subset A mid-p-block + open/early-d-block n = 167: Spearman rho(D11) = 0.3373 vs rho(D10) = 0.4393, diff -0.1020 [needed >= +0.04 and >= 0.65]; Full Pooled Benchmark n = 675: rho(D11) = 0.6461 vs rho(D10) = 0.6954, diff -0.0492 [needed >= +0.015]). Rule D10 remains the best-supported model.
 
 ## Motivation (Lessons N6, R3, R4)
 - Lessons N6, R3, and R4 all noted that the largest remaining errors in `D9` / `D10` are **under-predictions** on pairs combining half-filled light p-block atoms (positions `6, 7, 8` = C, N, O in level 2; `14, 15, 16` = Si, P, S in level 3) with either each other (`CO 1076, N2 945, CN 754, NO 632, SiO 800 kJ/mol`) or early d-block atoms (`TiC, VC, ZrC, NbN, TaN, ThO, LaO`), where multiple bonds (`order = 2` or `3`) form.

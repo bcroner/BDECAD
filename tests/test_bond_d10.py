@@ -39,4 +39,6 @@ for a in range(2, 18):
 # Symmetry across all 118x118 pairs
 S = [Species(m, 0) for m in range(1, 119)]
 assert all(isclose(strength_d10(a, b), strength_d10(b, a)) for a, b in itertools.product(S, S))
+from chem.bond import strength_d11
+assert strength_d11(Species(6, 0), Species(8, 0)) > strength_d10(Species(6, 0), Species(8, 0))
 print("test_bond_d10 OK")

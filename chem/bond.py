@@ -136,3 +136,22 @@ def strength_d10(a: Species, b: Species) -> float:
         return 0.0
     comp = 1.0 - abs(fa + fb - 1.0)
     return comp * (fa / level(a.mass) + fb / level(b.mass))
+
+
+def mult_cap_d11(mass: int) -> float:
+    """D11 parameter-free half-shell multiple-bond capacity factor:
+    1.0 + max(0.0, 1.0 - 2.0 * |eff_f - 0.5|), peaking at 2.0 at half-fill (0.5) and 1.0 at shell edges."""
+    ef = effective_fill_d10(mass)
+    if ef == 0.0:
+        return 1.0
+    dist_mid = abs(ef - 0.5)
+    return 1.0 + max(0.0, 1.0 - 2.0 * dist_mid)
+
+
+def strength_d11(a: Species, b: Species) -> float:
+    """D11: strength_d10 scaled by geometric mean of half-shell multiple-bond capacity."""
+    from math import sqrt
+    base = strength_d10(a, b)
+    if base == 0.0:
+        return 0.0
+    return base * sqrt(mult_cap_d11(a.mass) * mult_cap_d11(b.mass))

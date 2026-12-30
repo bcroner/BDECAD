@@ -125,3 +125,8 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 - Registered (`ffb5cd1`) before testing. Compared `strength_d10` (closure zeroing at `position == width`) against unzeroed `strength_d9` across 20 ground-state rare-gas dimers and heteronuclear van der Waals pairs (`data/p010_noble_gas_rows.csv`) combined with `data/p007_rows.csv` (`n_total = 299`).
 - Result: Median ground-state closed-level `D0 = 0.735 kJ/mol` vs open-level median `322.0 kJ/mol` (`<= 15 kJ/mol` met); combined `rho(D10) = 0.7208` vs `rho(D9 unzeroed) = 0.6041` (`+0.1167` gain, needed `>= +0.03`).
 - Learned: Closure zeroing (`effective_fill = 0` at `position == width` and `position == width - 6`) holds across both noble-gas boundaries and Group 12 inner sub-closures for ground-state bonding.
+
+## Negative result N10: P011 failed (rule D11 half-shell multiple-bond capacity over-boosts heavy mid-shell pairs)
+- Registered (`a9f0e4a`) before evaluation. Tested `D11 = D10 * sqrt(mult_cap(a) * mult_cap(b))` with `mult_cap = 1 + max(0, 1 - 2|eff_f - 0.5|)`.
+- Result: Subset A (`n = 167`, mid-p-block `{6,7,8,14,15,16}` with `0.15 <= eff_f <= 0.75`): `rho(D11) = 0.3373` vs `rho(D10) = 0.4393` (`-0.1020`); Full Pooled Benchmark (`n = 675`): `rho(D11) = 0.6461` vs `rho(D10) = 0.6954` (`-0.0492`).
+- Learned: A level-independent half-shell boost inflates heavy mid-shell pairs (`Sb, Bi, Te, Po, Mn, Re` in levels 5–6, which have weak single bonds) alongside compact light multiple-bonded pairs (`C, N, O` in level 2). Multiple-bond enhancement is restricted to compact levels (`level <= 3`), so `D10` stays the active baseline without `D11`'s multiplier.
