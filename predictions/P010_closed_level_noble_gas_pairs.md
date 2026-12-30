@@ -1,6 +1,6 @@
 # Prediction P010: closed-level (noble-gas) pairs — closure zeroing (D2/D10) vs unzeroed fill/level (D9_raw)
 
-Status: **REGISTERED** (2026-12-30, before any noble-gas dissociation data is fetched or evaluated).
+Status: **PASSED** (tested 2026-12-30, n_rg = 20 in `data/p010_noble_gas_rows.csv` combined with n = 279 in `data/p007_rows.csv`, n_total = 299: median closed-level D0 = 0.735 kJ/mol vs open-level median 322.0 kJ/mol [needed <= 15 kJ/mol]; combined Spearman rho(D10 with closure zeroing) = 0.7208 vs rho(D9 unzeroed) = 0.6041, gain +0.1167 [needed >= +0.03]).
 
 ## Rules compared (`chem/bond.py`)
 - **Model A (Closure Zeroing, `strength_d10` / `pairing_d2`):** Any species at a closed boundary (`position == width`, i.e., masses `2, 10, 18, 36, 54, 86`) has bonding strength `0.0` with every partner (homonuclear rare-gas dimers `He2..Rn2` and heteronuclear `Rg-X` pairs).

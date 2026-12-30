@@ -1,6 +1,6 @@
 # Prediction P009: rule D10 (inner sub-closure at width - 6) on heavy non-hydrogen and hydride pairs
 
-Status: **REGISTERED** (2026-12-30, before any new data is fetched or evaluated).
+Status: **PASSED** (tested 2026-12-30: Part A non-H sub-closure/post-sub-closure n = 270: Spearman rho(D10) = 0.7209 vs rho(D9) = 0.4757, gain +0.2452 [needed >= 0.60 and +0.05]; pooled all 675 unique non-H pairs: rho(D10) = 0.6954 vs rho(D9) = 0.6308, gain +0.0645. Part B hydrides: P008 fresh 20 jumped from D5 0.5098 to D10_H 0.8963 [+0.3866]; NBS31 15: D10_H 0.8821 vs D5 0.9214; combined n = 35 unique hydrides: rho(D10_H) = 0.9107 vs rho(D5) = 0.7898, gain +0.1209 [needed >= 0.80 and +0.05]).
 
 ## Rule (`chem/bond.py`, `strength_d10` and `strength_d10_hydrogen`)
 - Pure ladder definition, zero fitted parameters, no element symbols:
