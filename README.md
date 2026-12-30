@@ -23,3 +23,6 @@ The previous work is kept, unchanged:
 
 ## License
 GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later). See `LICENSE`.
+
+## Run the tests
+`python3 run_tests.py`
