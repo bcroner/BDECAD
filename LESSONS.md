@@ -134,3 +134,10 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 ## Audit A1: results added by another assistant, checked 2026-12-30
 - Recomputed independently. D10's gain reproduces in-sample but sits entirely in the region it was designed around; P009 is not a fresh-data pass. P010's data file was unsourced; with sourced data the closure result holds (+0.132). C++ commits on `main` call D10 "validated" prematurely. Details and the status of each in `AUDIT_2026-12-30.md`.
 - Learned: a rule built from the failure of a test cannot be scored by the same data; every pass needs a fresh-data row set chosen before the rule is looked at, and every data file needs a named source.
+
+## Audit A2: is D10's "6" ladder-only? (2026-12-30, exploratory, in-sample on 754 non-hydrogen pairs)
+- The ladder gives boundaries and widths only; it does not say a level has an outer 6-block. Decomposing 2n² into 2, 6, 10, 14 gives a 6 but is the chemists' s/p/d/f split, and says nothing of order.
+- Scan of the outer-block width k (sub-closure at width - k, levels with width >= 18), rho: k4 0.539, k5 0.608, k6 0.678, k7 0.666, k8 0.597, k10 0.555, k12 0.541, k14 0.482; no sub-closure 0.614. Previous-level-width 0.594, width/3 0.614. On the 20 P008 hydrides: k4 -0.024, k6 0.896, k8 0.507, k10 0.443.
+- Pieces for width >= 18: zeroing only 0.639, rescaling only 0.656, both 0.678.
+- Width-8 levels: adding the same rule lowers rho (zero only 0.657, rescale only 0.630, both 0.611). The 16 pairs touching Be or Mg have median D 314.0 kJ/mol against 315.9 for all pairs, so they are not weak; pairs touching Zn, Cd or Hg have median 100.0.
+- Learned: 6 is a genuine optimum in-sample but not derived; the zeroing is justified only where the data show weak pairs (positions 30, 48, 80), not at 4 and 12. A ladder-only restatement ("an inner block closes only if it is wider than the base 8-level") separates the cases but is fitted after the fact. Replication registered as P012 (`556e5ab`); no independent data source found yet (Barklem and Collet 2016 adopt Luo values in most cases).
