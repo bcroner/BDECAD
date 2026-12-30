@@ -1,44 +1,25 @@
-# BDECAD
+# BDECAD (restart)
 
-**Logic-Verified C++20 Computer-Aided Design & Scientific Simulation Kernel**
+Restarted 2026-12-30 from the author's own premises. No experimental data is used as an input.
 
-`BDECAD` combines 3SAT/logic design verification with integrated **Mathematics**, **Physics**, and **Chemistry & Materials** solvers and direct [BriansDB](https://github.com) (`.bdb` / `BDB1`) manifold export.
+## Premises
+- A star or atom is only mass and age; mass number plus atomic age identifies it.
+- Age ladder boundaries at the noble-gas masses (2, 10, 18, 36, 54, 86).
+- Mathematics from a single NAND instruction (PID, L, R, WRITE_BACK, CONDITIONAL_BRANCH), no equals sign.
 
----
+## Rules for this restart
+- Predictions are registered (rules, statistic, pass/fail) in a file before they are computed.
+- Failures and gaps are reported as such.
+- Checks are internal consistency only until the author names data sources they trust.
 
-## Integrated Scientific Tracks (`include/`)
+## Archive
+The previous work is kept, unchanged:
+- git tag `archive-before-restart-2026-12-30` (the state of `main` before the restart)
+- a local folder `BDECAD_archive_2026-12-30` beside this repository
 
-1. **Track 1 — Mathematics (`include/cad_ddg_math.hpp`):**
-   * Discrete Differential Geometry (DEC) cotangent Laplace–Beltrami curvature and Gauss–Bonnet Euler characteristic verification (`\chi = 2` for closed genus-0 manifolds).
-   * Iterative Gauss-Newton / position-based geometric sketch constraint solver.
-2. **Track 2 — Physics (`include/cad_physics_fea.hpp`):**
-   * 3D linear tetrahedral Finite Element Analysis (FEA) computing Hooke's isotropic elasticity stress tensors and Von Mises yield stress (`\sigma_{vm}`).
-   * DEC cotangent Laplace–Beltrami transient heat diffusion solver (`\partial T / \partial t = \alpha \Delta_M T`).
-3. **Track 3 — Chemistry & Materials (`include/cad_chemistry_materials.hpp`):**
-   * VSEPR bond-angle and Lennard-Jones 12-6 / harmonic force-field molecular geometry optimizer.
-   * Thermochemical and structural materials catalog (`Ti-6Al-4V`, `Al-7075-T6`, `SiC`) feeding Track 2 FEA directly.
+## **A gift to society: no patents, no private enclosure**
 
----
-
-## Build, Verification & `.bdb` Export
-
-```bash
-mkdir -p build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
-cmake --build . -j
-
-# Run unit tests for Tracks 1-3
-./test_cad_ddg_math
-./test_cad_physics_fea
-./test_cad_chemistry_materials
-
-# Verify CLI scientific engines & export a solved CAD manifold to BriansDB (.bdb)
-./bdecad_cli --verify-science
-./bdecad_cli --science-demo /tmp/bdecad_science_demo.bdb
-```
-
----
+**The author has disposed of all pending patent rights on this work. It is a gift to the public. No one may patent it, and no one may take it private. Anyone who uses, changes or runs it as a network service must share their source under the same license (AGPL-3.0-or-later), so it stays open and cannot be enclosed as a company's own.**
 
 ## License
-
-Licensed under the **AGPL-3.0 License** — see `LICENSE` for details.
+GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later). See `LICENSE`.

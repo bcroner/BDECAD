@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""DRAFT bond rule D1 (ladder only, no data). Expect to revise; see LESSONS.md."""
+from .ladder import Species, fraction
+
+
+def shared_point_mass(a: Species, b: Species) -> int:
+    """Mass the outside observer sees at the shared point (apparent only; neither core gets heavier)."""
+    return a.mass + b.mass
+
+
+def pairing(a: Species, b: Species) -> float:
+    """D1: 1 when the two level-fills complement each other, 0 when both are empty-ish or both closed."""
+    return 1.0 - abs(fraction(a.mass) + fraction(b.mass) - 1.0)
+
+
+def pairing_d2(a: Species, b: Species) -> float:
+    """D2: D1, but a species whose level is closed (noble-gas mass) pairs at 0 with anything."""
+    if fraction(a.mass) == 1.0 or fraction(b.mass) == 1.0:
+        return 0.0
+    return pairing(a, b)

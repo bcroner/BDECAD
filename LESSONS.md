@@ -1,0 +1,18 @@
+# Lessons
+
+Every failure or surprise gets a line here: what was tried, what happened, what we learned.
+
+- 2026-12-30: draft bond rule D1 (ladder only) pairs H with the closed-level mass 2 at 0.5, not near 0.
+  Learned: D1 treats closed levels as only weakly non-bonding next to a half-full level, so it needs a
+  rule for what a closed level does. Decide before testing D1 against anything.
+
+## Negative result N1 (D1)
+- Tried: rule D1, pairing = 1 - |f_a + f_b - 1| (f = share of the level filled).
+- Result: H with the closed-level mass 2 scored 0.5. A closed level should not bond.
+- Remedy tried: D2, a species at a closed level (f = 1) pairs at 0 with anything.
+- Outcome: fixed. H-He 0, H-H still 1, symmetric over all 118x118 mass pairs.
+
+## Surprise S1 (D2)
+- D2 makes H's best partners the half-filled masses only (1, 6, 14, 27, 45, 70, 102).
+- Learned: H sits at f = 0.5 because its level is only 2 wide, so "complement" means "half-full partner".
+  That may be an artifact of the width-2 level, not a feature. Open: does mass 1, the hard floor, need its own rule?
