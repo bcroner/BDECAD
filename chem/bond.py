@@ -27,3 +27,14 @@ def pairing_d3(a: Species, b: Species) -> float:
         return 0.0
     fa, fb = fraction(a.mass), fraction(b.mass)
     return max((1 - fa) * fb, fa * (1 - fb))
+
+
+def fuel_left(s: Species) -> float:
+    """DRAFT A1: share of fission fuel left. Age is whole steps; a species is spent after one level-width of steps."""
+    from .ladder import width
+    return max(0.0, 1.0 - s.age / width(s.mass))
+
+
+def pairing_aged(a: Species, b: Species) -> float:
+    """D3 scaled by the fuel left in both cores (age 0 gives plain D3)."""
+    return pairing_d3(a, b) * fuel_left(a) * fuel_left(b)

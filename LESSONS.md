@@ -27,3 +27,7 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 - D3: pairing = max((1-f_a) f_b, f_a (1-f_b)); closed levels still pair at 0. Symmetric over all 118x118 pairs.
 - S1 fixed: H pairs with both empty-side and full-side partners (H-Li 0.4375, H-F 0.4375), no longer only half-full ones.
 - New observation, not yet a failure: D3 scores H-H (0.25) below H-Li (0.4375), and H's best partner is mass 55 (0.484). Whether H2 should rank below a hydride is a claim about the world, to check later against measurements you take or choose, not against borrowed data.
+
+## Draft A1 (age) and surprise S2
+- A1: fuel_left = 1 - age/width (whole steps), pairing_aged = D3 x fuel_left(a) x fuel_left(b). Age 0 equals D3 exactly; pairing never rises with age (checked over all 118x118 mass pairs, ages 0..3).
+- S2: H has a level only 2 wide, so one step of age halves it and two steps spend it, while mass 55 lasts 32 steps. Learned: normalizing age by level width makes the lightest species age fastest. Open: should age be measured in steps of the whole ladder, or per species?
