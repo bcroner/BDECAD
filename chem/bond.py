@@ -69,3 +69,13 @@ def strength_d7(a: Species, b: Species) -> float:
     from .ladder import level
     comp = 1.0 - abs(fraction(a.mass) + fraction(b.mass) - 1.0)
     return comp / (level(a.mass) * level(b.mass))
+
+
+def strength_d8(a: Species, b: Species) -> float:
+    """D8: D7 times the fill sum, with the level product under a square root.
+    comp * (f_a + f_b) / sqrt(level_a * level_b), comp = 1 - |f_a + f_b - 1|."""
+    from math import sqrt
+    from .ladder import level
+    fa, fb = fraction(a.mass), fraction(b.mass)
+    comp = 1.0 - abs(fa + fb - 1.0)
+    return comp * (fa + fb) / sqrt(level(a.mass) * level(b.mass))
