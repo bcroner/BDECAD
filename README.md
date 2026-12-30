@@ -26,8 +26,8 @@ GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later). See `
 
 ## Honest status (2026-12-30)
 - Built: the age ladder and draft bond rules (`chem/`), a one-command test runner, a lessons log (`LESSONS.md`).
-- Registered predictions tested against measured data: **passed 1 of 6.** Failed: P001 (hydrogen partners, rho -0.073, n 14), P002 (fill rule, 0.872 vs 0.9 needed, n 5), P003 (D6, 0.123, n 138), P004 (D7, 0.332, n 45), P006 (D8 on fifth-level pairs, 0.339, n 157). Passed: P005 (D8 on pairs with both partners at ladder position 35 or below, rho 0.634, n 135).
-- What that means: a modest, partial signal for "complementary, well-filled pairs bind more strongly" among light atoms. It does not carry to heavier pairs, and there it is outdone by the level product alone (0.428). Rules were chosen after seeing earlier data, so fresh-data tests are the ones that count.
+- Registered predictions tested against measured data: **passed 2 of 7.** Failed: P001 (hydrogen partners, rho -0.073, n 14), P002 (fill rule, 0.872 vs 0.9 needed, n 5), P003 (D6, 0.123, n 138), P004 (D7, 0.332, n 45), P006 (D8 on fifth-level pairs, 0.339, n 157). Passed: P005 (D8, both partners at ladder position 35 or below, rho 0.634, n 135) and P007 (D9, pairs reaching positions 55 to 86, rho 0.672, n 279, beating D7's 0.583).
+- What that means: a moderate, repeatable signal for "complementary, well-filled pairs bind more strongly, tempered by level". D9 (complement x fill/level) is the best-supported rule so far, but it was chosen from data already seen and it has been tested on fresh rows only for positions 55 to 86; its rank correlation is moderate, not tight, and source disagreement sets a floor on error. Rules were chosen after seeing earlier data, so fresh-data tests are the ones that count.
 - Not tested yet: the hydrogen level-penalty rule (D5, only fits data already seen); noble-gas pairs; nothing here has been tested in the physical world.
 - Not established: the model's premises. They are the author's starting points, and the tests above are what will confirm or refute them.
 
