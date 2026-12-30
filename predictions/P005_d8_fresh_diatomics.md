@@ -1,6 +1,6 @@
 # Prediction P005: rule D8 on fresh non-hydrogen diatomics (second source, third sample)
 
-Status: **PENDING** (frozen before D8 is evaluated on any data).
+Status: **PASSED** (tested 2026-12-30 on n = 135 fresh rows: Spearman rho(D8) = 0.634, needed 0.5; D7 on the same rows 0.454, so D8 beat D7 by 0.180, needed 0.05). Same rows: level product alone 0.347, complement alone 0.325, fill sum alone 0.378. Data and test flag: `data/luo_crc_diatomics_pos35.csv` (column in_P005_test).
 Rule D8 (`chem/bond.py`, `strength_d8`): comp x (f_A + f_B) / sqrt(level_A x level_B), with comp = 1 - |f_A + f_B - 1|. No fitted parameters.
 Baseline: D7 (P004), reported on the same rows.
 
@@ -16,3 +16,9 @@ Disclosure: the whole table was printed to me in the tool result before this was
 ## Test (fixed now)
 - Pass: Spearman rho(D8, D298) >= 0.5 AND rho(D8) exceeds rho(D7) by at least 0.05 on the fresh rows.
 - Otherwise fail. Ties stay ties. n is whatever the rule gives; if n < 20 the test is void and said so.
+
+## Checks done and caveats
+- Transcription check: the 70 typed pairs that also appear in the archived Luo-derived CSV matched it exactly (max difference 0.0).
+- 239 rows typed, 104 removed as already used (NBS or the 45), 135 tested; no noble-gas rows were typed.
+- Largest misses (rank gap): D8 under-predicts AsCl, CSc, CTi, NSc, AsF (C or N with early d-block atoms, and As with Cl or F); it over-predicts GaLi, AlAs, CuSi, NaO, ZnZn, SiSi.
+- A pass of a rule chosen from seen data on one small tweak is modest evidence. The correlation is moderate, not tight; source noise and bond multiplicity are not modelled.
