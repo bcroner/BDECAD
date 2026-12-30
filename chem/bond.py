@@ -79,3 +79,13 @@ def strength_d8(a: Species, b: Species) -> float:
     fa, fb = fraction(a.mass), fraction(b.mass)
     comp = 1.0 - abs(fa + fb - 1.0)
     return comp * (fa + fb) / sqrt(level(a.mass) * level(b.mass))
+
+
+def strength_d9(a: Species, b: Species) -> float:
+    """D9: complement x (fill/level of A + fill/level of B).
+    comp * (f_a / level_a + f_b / level_b), comp = 1 - |f_a + f_b - 1|.
+    The fill-over-level form is the one first seen for hydrogen (D5)."""
+    from .ladder import level
+    fa, fb = fraction(a.mass), fraction(b.mass)
+    comp = 1.0 - abs(fa + fb - 1.0)
+    return comp * (fa / level(a.mass) + fb / level(b.mass))
