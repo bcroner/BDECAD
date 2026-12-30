@@ -18,3 +18,12 @@ def pairing_d2(a: Species, b: Species) -> float:
     if fraction(a.mass) == 1.0 or fraction(b.mass) == 1.0:
         return 0.0
     return pairing(a, b)
+
+
+def pairing_d3(a: Species, b: Species) -> float:
+    """D3: an empty side meets a full side, whichever way round; closed levels still pair at 0.
+    Does not require the two fills to sum to one (fixes S1)."""
+    if fraction(a.mass) == 1.0 or fraction(b.mass) == 1.0:
+        return 0.0
+    fa, fb = fraction(a.mass), fraction(b.mass)
+    return max((1 - fa) * fb, fa * (1 - fb))

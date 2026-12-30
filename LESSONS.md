@@ -22,3 +22,8 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 - Result: f_H = 1 makes H inert (fails). f_H = 0 gives H-H = 0 (H2 cannot form) though H then favors fuller partners (H with mass 9: 0.875).
 - Learned: the form "1 - |f_a + f_b - 1|" forces H-H to need f = 0.5 and cannot make H pair with both empty and full partners. The fix is in the form of the rule, not in H's number.
   Next: try a D3 form where pairing does not require the two fills to sum to one (candidates: product of an empty-side and a full-side term).
+
+## Result R1 (D3, remedy for S1)
+- D3: pairing = max((1-f_a) f_b, f_a (1-f_b)); closed levels still pair at 0. Symmetric over all 118x118 pairs.
+- S1 fixed: H pairs with both empty-side and full-side partners (H-Li 0.4375, H-F 0.4375), no longer only half-full ones.
+- New observation, not yet a failure: D3 scores H-H (0.25) below H-Li (0.4375), and H's best partner is mass 55 (0.484). Whether H2 should rank below a hydride is a claim about the world, to check later against measurements you take or choose, not against borrowed data.
