@@ -55,3 +55,10 @@ def fuel_left_a2(s: Species) -> float:
 
 def pairing_aged_a2(a: Species, b: Species) -> float:
     return pairing_d3(a, b) * fuel_left_a2(a) * fuel_left_a2(b)
+
+
+def strength_d6(a: Species, b: Species) -> float:
+    """D6: general pair rule that reduces to D5's ordering for hydrogen:
+    (fill_a * fill_b) / (level_a * level_b). Age 0 only; closed levels give strength by the same formula (no zeroing)."""
+    from .ladder import level
+    return (fraction(a.mass) * fraction(b.mass)) / (level(a.mass) * level(b.mass))
