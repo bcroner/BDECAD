@@ -43,3 +43,15 @@ def pairing_aged(a: Species, b: Species) -> float:
 def can_fuse(s: Species) -> bool:
     """Surface fusion with hydrogen fuel. Only mass 1 cannot: it does only the first level of fission."""
     return s.mass > 1
+
+
+AGE_SCALE = 32  # DRAFT constant: one step of age means the same for every species (widest level)
+
+
+def fuel_left_a2(s: Species) -> float:
+    """A2: same age scale for all species, so hydrogen no longer ages fastest (fixes S2)."""
+    return max(0.0, 1.0 - s.age / AGE_SCALE)
+
+
+def pairing_aged_a2(a: Species, b: Species) -> float:
+    return pairing_d3(a, b) * fuel_left_a2(a) * fuel_left_a2(b)
