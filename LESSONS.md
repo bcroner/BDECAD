@@ -75,3 +75,10 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 - Learned: the "fill" half of D6 hurts. The fill rule that worked for hydrogen (strength rises with the partner's fill) does not generalize by multiplying the two fills. Either hydrogen is special (its own level is only 2 wide, fill 0.5) or the right fill term for two big partners is different (for example, matching or complementary fills).
 - Parsing caveat: the rows come from OCR'd text; heteronuclear/homonuclear mix, some D0 values may be 298 K, and element-order matches the ladder position (atomic order) used for the old data.
 - Next (exploratory, in-sample, will be marked as such): try other fill forms on these 138 and on the 15 hydrides together, then register the best on data not yet seen.
+
+## Negative result N6: P004 failed (rule D7 on 45 held-out non-hydrogen diatomics)
+- Registered `224bf57` before evaluation. Held-out: 45 molecules from the archived Luo-derived D298 table, absent from the NBS parse (a different source). Pass needed rho >= 0.5 and +0.05 over the level-product baseline.
+- Result: rho(D7) = 0.332 (fail), baseline 0.183. D7 beat the baseline by 0.149 (second condition met). In-sample on NBS: 0.525 vs 0.478.
+- Learned: (1) complementary fills do add something beyond levels (+0.149 held out, +0.05 in-sample), so the "empty meets full" idea survives for non-hydrogen pairs while failing for hydrogen. (2) But the absolute fit is weak. The held-out list is mostly oxides, nitrides and carbides of light atoms (CO 1076, SiO 800, NO 632 kJ/mol), which are multiple-bonded; D7 has no way to see how many bonds a pair makes. That is a missing quantity, not a tuning problem.
+- Caveats: held-out values were printed once before registration (disclosed); the NBS and Luo tables disagree for some molecules, so source noise of tens of kJ/mol is a floor on any rho; the 45 are not a random sample.
+- Next: look at what separates strong from weak in the held-out set (residual pattern by partner, first-level partners like O, N, C, F) and propose a bond-count or capacity term; register it on data not yet seen.

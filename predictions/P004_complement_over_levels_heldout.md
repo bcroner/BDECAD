@@ -1,6 +1,6 @@
 # Prediction P004: rule D7 (complementary fills over level product) on held-out non-hydrogen diatomics
 
-Status: **PENDING** (frozen before D7 is evaluated on any data).
+Status: **FAILED on the first condition** (tested 2026-12-30: Spearman rho(D7) = 0.332 on the 45 held-out molecules, needed 0.5; baseline level product 0.183, so D7 beat the baseline by 0.149, which met the second condition). In-sample on the 138 NBS rows, for reference only: D7 0.525, baseline 0.478.
 Rule D7: strength ordering of A-B follows (1 - |fill_A + fill_B - 1|) / (level_A x level_B) (`chem/bond.py`, `strength_d7`). No fitted parameters.
 
 ## Disclosure
