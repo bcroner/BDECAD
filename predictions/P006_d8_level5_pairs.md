@@ -1,6 +1,6 @@
 # Prediction P006: rule D8 on pairs that reach into the 18-wide fifth level (ladder positions 37 to 54)
 
-Status: **PENDING** (frozen before the rows are typed or any statistic is computed).
+Status: **FAILED** (tested 2026-12-30, n = 157: Spearman rho(D8) = 0.339, needed 0.5; D7 on the same rows 0.469, so D8 was 0.130 BELOW D7). Same rows: level product alone 0.428, fill sum alone -0.178. Split (not part of pass/fail): heavier partner at positions 37-46, n 73: D8 0.583, D7 0.658; heavier partner at 47-54, n 84: D8 0.124, D7 0.028. Rows and values: `data/p006_rows.csv`. Checks: 9 typed pairs overlap the archive CSV (max difference 0.0); 34 overlap the NBS 0 K table (median difference 1.8 kJ/mol, as expected for 298 K vs 0 K). 196 rows typed, 39 removed as already used.
 Rule: D8 exactly as in P005 and `chem/bond.py` (`strength_d8`). No refit. Baseline D7.
 
 ## Why
