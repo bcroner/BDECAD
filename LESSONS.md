@@ -147,3 +147,8 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 - Exploratory, same 53 pairs, independent measurement values: k = 6 gives rho 0.712 against 0.468 without sub-closure and at most 0.527 for other k. The 6 survives a change of measurement source; that is not a fresh-pair replication.
 - Found: two of my earlier rows disagree sharply with the book (Br2 45.4 vs 190.1 kJ/mol; ZnS 406.0 vs 200.7). Earlier in-sample figures (P005 to P010) may carry these errors; to be traced and rerun.
 - Learned: before registering a replication, check how much two compilations overlap; and cross-check old rows against a second source whenever one appears.
+
+## Reset R1: data errors traced (2026-12-31)
+- Seven pairs in the earlier pooled rows disagree with a second source by more than 1.5x (`data/flagged_pairs.csv`). Causes seen: kcal/mol values left unconverted in the NBS 31 parse (Br2, probably FeS and SF), and an apparently mis-read Luo row (Cl-Cl). Errors sit in both sources, so one source is not "the clean one".
+- Effect on earlier results: on the 475 pooled pairs, D10 rho 0.717 with them, 0.729 without; D9 0.606 vs 0.612. The data slips did not create the earlier findings.
+- Lesson: check units at parse time; flag any pair where two sources differ by more than 1.5x before it enters a test. Rows are still in-sample for D10 (A1).

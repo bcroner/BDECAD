@@ -1,0 +1,8 @@
+pair,nbs31_parsed_kJ_per_mol,luo_kJ_per_mol,huber_herzberg_kJ_per_mol,likely_cause
+BrBr,45.43,193.859,190.1,"NBS value is kcal/mol (45.43 x 4.184 = 190.1); unit not converted in parse"
+ClCl,238.9,436.303,,"Luo row looks wrong (Cl-Cl is about 239 kJ/mol; NBS agrees with that); recheck my read of the Luo table"
+SF,67.53,343.5,,"NBS value probably kcal/mol (x4.184 = 282.5); still 18% below Luo; unresolved"
+FeS,75.5,328.9,,"NBS value probably kcal/mol (x4.184 = 315.9); consistent with Luo after conversion"
+FeCl,209.0,335.5,,"unresolved"
+ScSc,108.4,163.0,,"unresolved"
+ZnS,406.0,224.8,200.7,"NBS parse likely wrong; Luo and Huber-Herzberg agree within 12%"
