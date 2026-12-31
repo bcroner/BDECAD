@@ -141,3 +141,9 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 - Pieces for width >= 18: zeroing only 0.639, rescaling only 0.656, both 0.678.
 - Width-8 levels: adding the same rule lowers rho (zero only 0.657, rescale only 0.630, both 0.611). The 16 pairs touching Be or Mg have median D 314.0 kJ/mol against 315.9 for all pairs, so they are not weak; pairs touching Zn, Cd or Hg have median 100.0.
 - Learned: 6 is a genuine optimum in-sample but not derived; the zeroing is justified only where the data show weak pairs (positions 30, 48, 80), not at 4 and 12. A ladder-only restatement ("an inner block closes only if it is wider than the base 8-level") separates the cases but is fitted after the fact. Replication registered as P012 (`556e5ab`); no independent data source found yet (Barklem and Collet 2016 adopt Luo values in most cases).
+
+## Audit A3: Huber-Herzberg check of D10 (2026-12-30)
+- P012 is inconclusive: every Huber-Herzberg pair touching the sub-closure positions was already in my rows (the compilations overlap), so no fresh pair exists in this source. Result recorded in `predictions/P012_d10_fresh_subclosure_replication.md`.
+- Exploratory, same 53 pairs, independent measurement values: k = 6 gives rho 0.712 against 0.468 without sub-closure and at most 0.527 for other k. The 6 survives a change of measurement source; that is not a fresh-pair replication.
+- Found: two of my earlier rows disagree sharply with the book (Br2 45.4 vs 190.1 kJ/mol; ZnS 406.0 vs 200.7). Earlier in-sample figures (P005 to P010) may carry these errors; to be traced and rerun.
+- Learned: before registering a replication, check how much two compilations overlap; and cross-check old rows against a second source whenever one appears.
