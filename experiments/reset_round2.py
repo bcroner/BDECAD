@@ -199,11 +199,11 @@ def final(d, luo_path, settings):
         for name, run in M.items():
             errors[name].extend(np.abs(run(a, b) - b.D.values))
     mae = {k: float(np.mean(v)) for k, v in errors.items()}
-    ladder = min(("D10", "selected_terms", "kernel", "ladder_forest"), key=mae.get)
+    ladder = min((k for k in M if k not in ("dev_mean", "element_table")), key=mae.get)
     out["P022"] = {"elements_held_out": held, "mae": mae, "best_ladder": ladder,
                    "pass": bool(mae["element_table"] - mae[ladder] >= 10)}
     bar = out["round1"]["goal"]["bar"]
-    best = min(("D10", "selected_terms", "kernel", "ladder_forest"), key=lambda k: s[k]["mae"])
+    best = min((k for k in M if k not in ("dev_mean", "element_table")), key=lambda k: s[k]["mae"])
     out["goal"] = {"bar": bar, "best_position_only": best, "best_mae": s[best]["mae"],
                    "got_it": bool(s[best]["mae"] <= bar)}
     return out
