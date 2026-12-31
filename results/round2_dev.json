@@ -1,0 +1,52 @@
+{
+ "n": 264,
+ "library_size": 48,
+ "trail": [
+  {
+   "term": "constant",
+   "cv_mae": 151.42335425393455
+  },
+  {
+   "term": "rule_DEPTH",
+   "cv_mae": 99.53874047995639,
+   "kept": true
+  },
+  {
+   "term": "level_diff",
+   "cv_mae": 93.28956873225229,
+   "kept": true
+  },
+  {
+   "term": "bfill_min",
+   "cv_mae": 87.41888110662454,
+   "kept": true
+  },
+  {
+   "term": "pull_diff",
+   "cv_mae": 84.88543863051687,
+   "kept": true
+  },
+  {
+   "term": "cap_diff",
+   "cv_mae": 83.93386205694856,
+   "kept": false
+  }
+ ],
+ "chosen": [
+  "rule_DEPTH",
+  "level_diff",
+  "bfill_min",
+  "pull_diff"
+ ],
+ "kernel": {
+  "width": 1.0,
+  "ridge": 0.03,
+  "cv_mae": 46.32655145801266
+ },
+ "cv_mae": {
+  "mean": 151.42335425393455,
+  "D10": 99.7607699724661,
+  "element_table": 104.29951813577969,
+  "ladder_forest": 71.59843740392759
+ }
+}

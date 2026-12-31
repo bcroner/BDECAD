@@ -30,6 +30,11 @@ def pair_key(a, b):
     return "-".join(sorted([norm(a), norm(b)]))
 
 
+def heavy(sym, mass):
+    """Deuterium or tritium, printed as D, T or as H with mass number 2 or 3."""
+    return sym in ("D", "T") or (sym == "H" and str(mass).split(".")[0] in ("2", "3"))
+
+
 def is_sealed(key):
     return int(hashlib.sha256(key.encode()).hexdigest(), 16) % 5 in (0, 1)
 
@@ -38,7 +43,7 @@ def load(path):
     d = pd.read_csv(path, keep_default_na=False)
     d = d[(d.charge.astype(int) == 0) & (d.d0.astype(str) != "") & (d.qual == "") & (d.unit == "eV")].copy()
     d["pair"] = [pair_key(a, b) for a, b in zip(d.el1, d.el2)]
-    d["heavy_iso"] = [(a in ("D", "T")) or (b in ("D", "T")) for a, b in zip(d.el1, d.el2)]
+    d["heavy_iso"] = [heavy(a, m) or heavy(b, n) for a, m, b, n in zip(d.el1, d.a1, d.el2, d.a2)]
     d = d.sort_values(["heavy_iso", "crop"]).drop_duplicates("pair")
     d["D"] = d.d0.astype(float) * 96.485
     d["pa"] = [POS[norm(s)] for s in d.el1]

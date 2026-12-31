@@ -152,3 +152,23 @@ Every failure or surprise gets a line here: what was tried, what happened, what 
 - Seven pairs in the earlier pooled rows disagree with a second source by more than 1.5x (`data/flagged_pairs.csv`). Causes seen: kcal/mol values left unconverted in the NBS 31 parse (Br2, probably FeS and SF), and an apparently mis-read Luo row (Cl-Cl). Errors sit in both sources, so one source is not "the clean one".
 - Effect on earlier results: on the 475 pooled pairs, D10 rho 0.717 with them, 0.729 without; D9 0.606 vs 0.612. The data slips did not create the earlier findings.
 - Lesson: check units at parse time; flag any pair where two sources differ by more than 1.5x before it enters a test. Rows are still in-sample for D10 (A1).
+
+## Reset rounds 1 to 8: results (2026-12-31)
+
+Scripts `experiments/reset_round1.py` to `reset_round8.py`, registrations `predictions/P014_*` to `P030_*`, report `results/REPORT.md`. The goal (average miss of 23.2 kJ/mol or less) was not met.
+
+- Ledger: 932 Huber-Herzberg headers transcribed into `data/hh_ledger.csv`. The scoring script had treated deuterium printed as 2H as ordinary hydrogen; fixed before any result. Commit d2557ed predates the fix. Lesson: check how isotopes are printed before scoring.
+- P016 failed (nested-block rule 0.501 against D10's 0.732). Lesson: inner block ends are not closed levels.
+- P017 failed (depth factor 0.718 against 0.732). Lesson: it helps atoms at block ends and costs more elsewhere.
+- P020 failed (four-term formula beat D10 by 5.8, not 10). Lesson: a short straight-line formula misses what the smoother does.
+- P023, P024 failed (finer smoother settings were worse on sealed molecules). Lesson: repeated tuning on the same folds measures luck.
+- P026 failed (79.6 on molecules the ledger lacks). Lesson: a random split of one compilation flatters a model, and observed molecules lean strongly bound.
+- P027 failed. Lesson: counting units one atom can hand the other adds nothing.
+- P029, second part failed (closed-level rule gains 1.2). Lesson: a rule that fixes 51 molecules cannot move the total much.
+- P031 failed (Ar and Ca differ by 47 with aluminium). Lesson: the compilations hold almost no argon bonds but weak ones, so the test was weak.
+- P032, P032b failed (mass order 53.4, mass numbers 62.3, against 41.3). Lesson: place on the ladder is not mass; K moved below Ar and its molecules broke.
+- P033 failed (age stand-in 43.9). Lesson: the mass shortfall carries no usable age.
+- P030, second part failed (old and newer values differ by 26.2 on 107 re-measured molecules). Lesson: check the data before tuning the model.
+- Not registered: bonds to noble-gas atoms measure about 2.5 and the smoother misses them by 80. D10 gives them zero strength, but its straight-line fit turns zero into roughly 90 to 100.
+- Passed: P014, P015, P018, P019, P021, P022, P025, P028, P029 first part, P030 first part (49 on 78 unlisted newer molecules), P034 (weakly), P035, P036 (newer values in the fit: 46.9 to 37.9).
+- Git dates: the P020 to P029 registrations were committed before their results (commits merged in from the cloud working copy). The P030 to P036 registrations were written before their tests ran but first committed together with the results, so git does not prove their order. Commit d2557ed's script predates the isotopologue fix; the merged one has it.
