@@ -1,0 +1,186 @@
+molecule,measured_D0,uncertainty,unit,measured_kJ_per_mol,year,doi,pubmed_id,read,method,in_old_compilations,old_compiled_kJ_per_mol,smoother,element_table,D10,forest,smoother_left_out_on_old_data
+Ag-Ar,85.9,23.4,cm-1,1.0276,2015,10.1063/1.4931486,26429006,abstract,VMI photodissociation (van der Waals),False,,81.1,10.6,91.6,8.7,
+Ag-Kr,149.3,22.4,cm-1,1.786,2015,10.1063/1.4931486,26429006,abstract,VMI photodissociation (van der Waals),False,,46.8,25.3,91.6,8.4,
+Ag-O,15965,81,cm-1,190.9838,2015,10.1063/1.4931486,26429006,abstract,VMI photodissociation,True,221.0,271.7,400.2,440.0,245.5,296.9
+Ag-Sb,156.3,4.9,kJ/mol,156.3,2014,10.1063/1.4864116,24527913,abstract,Knudsen effusion MS equilibria,False,,144.1,179.2,308.2,166.3,
+Ag-Xe,256.3,16.0,cm-1,3.066,2015,10.1063/1.4931486,26429006,abstract,VMI photodissociation (van der Waals),False,,35.0,-14.9,91.6,9.4,
+Al-Cr,1.32,0.02,eV,127.3606,2023,10.1021/acs.jpclett.3c01712,37565700,abstract,re-evaluation of earlier R2PI threshold,True,222.9,163.3,194.6,253.4,208.1,143.5
+Ar-Au,149,13,cm-1,1.7824,2010,10.1063/1.3432127,20528018,abstract,VMI photodissociation (van der Waals),False,,65.5,75.4,91.6,8.3,
+Au-B,3.724,0.003,eV,359.3114,2023,10.1021/acs.jpclett.3c01712,37565700,abstract,R2PI threshold at excited separated-atom limit (11B),True,352.2,377.8,306.7,385.6,356.1,397.2
+Au-Ba,273.3,6.3,kJ/mol,273.3,2012,10.1063/1.4711085,22583286,abstract,Knudsen effusion MS third-law,True,254.8,281.9,299.0,221.7,259.0,315.6
+Au-Fe,186.2,4.2,kJ/mol,186.2,2022,10.1063/5.0094621,36049983,abstract,Knudsen effusion MS third-law,True,183.3,209.2,192.8,296.5,196.7,235.8
+Au-Kr,240,19,cm-1,2.871,2010,10.1063/1.3432127,20528018,abstract,VMI photodissociation (van der Waals),False,,38.1,90.1,91.6,8.2,
+Au-Na,245.3,6.8,kJ/mol,245.3,2013,10.1021/jp402374t,23679072,abstract,Knudsen effusion MS third-law,True,215.1,231.6,178.0,262.4,222.0,239.2
+Au-S,298,2,kJ/mol,298.0,2015,10.1021/acs.jpca.5b08781,26535608,abstract,optical spectroscopy; D0 vs De not stated (quote joins two sentences),True,249.9,251.8,370.8,287.0,256.9,256.9
+Au-Sb,241.3,5.8,kJ/mol,241.3,2014,10.1063/1.4864116,24527913,abstract,Knudsen effusion MS equilibria,False,,232.6,244.0,273.0,245.5,
+Au-Sc,240.4,6.0,kJ/mol,240.4,2022,10.1063/5.0094621,36049983,abstract,Knudsen effusion MS third-law,True,276.9,288.4,273.6,270.3,283.4,290.0
+Au-Sr,244.4,4.8,kJ/mol,244.4,2012,10.1063/1.4711085,22583286,abstract,Knudsen effusion MS third-law,True,264.0,243.2,215.8,240.8,257.5,239.7
+Au-Ti,241.0,5.2,kJ/mol,241.0,2022,10.1063/5.0094621,36049983,abstract,Knudsen effusion MS third-law,False,,277.3,260.8,294.6,268.6,
+Au-Xe,607,5,cm-1,7.2613,2010,10.1063/1.3432127,20528018,abstract,VMI plus line-shape analysis (refined value),False,,36.8,50.0,91.6,9.0,
+B-Co,2.954,0.003,eV,285.0177,2019,10.1063/1.5113511,31370518,abstract,R2PI predissociation threshold,False,,339.9,275.6,391.5,424.8,
+B-Cu,2.26,0.15,eV,218.0569,2023,10.1021/acs.jpclett.3c01712,37565700,abstract,R2PI threshold at excited separated-atom limit,False,,266.9,271.0,459.6,322.8,
+B-Fe,2.43,0.02,eV,234.4594,2019,10.1063/1.5113511,31370518,abstract,R2PI predissociation threshold,False,,306.3,264.3,359.9,420.0,
+B-Hf,2.593,0.003,eV,250.1865,2021,10.1021/acs.jpca.1c02886,34003640,abstract,R2PI predissociation threshold,False,,316.6,418.8,380.8,434.4,
+B-Ir,4.928,0.010,eV,475.4797,2019,10.1063/1.5113511,31370518,abstract,R2PI predissociation threshold,True,508.5,518.8,430.3,397.0,504.2,522.1
+B-La,2.086,0.018,eV,201.2684,2021,10.1021/acs.jpca.1c02886,34003640,abstract,R2PI predissociation threshold,True,335.0,317.6,418.8,196.0,323.6,315.4
+B-Nb,2.989,0.012,eV,288.3947,2021,10.1021/acs.jpca.1c02886,34003640,abstract,R2PI predissociation threshold,False,,334.1,418.9,265.6,323.1,
+B-Ni,3.431,0.004,eV,331.0412,2019,10.1063/1.5113511,31370518,abstract,R2PI predissociation threshold,False,,327.2,295.4,424.7,350.3,
+B-Os,4.378,0.003,eV,422.4128,2019,10.1063/1.5113511,31370518,abstract,R2PI predissociation threshold,False,,491.0,414.5,402.2,480.4,
+B-Pt,5.235,0.003,eV,505.1007,2019,10.1063/1.5113511,31370518,abstract,R2PI predissociation threshold,True,473.7,477.8,395.9,391.5,479.4,475.3
+B-Rh,5.252,0.003,eV,506.741,2019,10.1063/1.5113511,31370518,abstract,R2PI predissociation threshold,True,471.8,434.2,380.1,367.5,453.4,422.6
+B-Ru,4.815,0.003,eV,464.5769,2019,10.1063/1.5113511,31370518,abstract,R2PI predissociation threshold,True,443.8,438.2,374.1,340.0,448.4,436.6
+B-Sc,1.72,0.06,eV,165.9548,2021,10.1021/acs.jpca.1c02886,34003640,abstract,R2PI predissociation threshold,True,272.0,268.4,345.1,227.7,280.0,264.1
+B-Ta,2.700,0.003,eV,260.5104,2021,10.1021/acs.jpca.1c02886,34003640,abstract,R2PI predissociation threshold,False,,361.4,449.1,395.9,439.8,
+B-Ti,1.956,0.016,eV,188.7253,2021,10.1021/acs.jpca.1c02886,34003640,abstract,R2PI predissociation threshold,True,272.0,267.8,332.2,250.8,280.8,263.0
+B-V,2.150,0.016,eV,207.4435,2021,10.1021/acs.jpca.1c02886,34003640,abstract,R2PI predissociation threshold,False,,259.0,346.8,275.5,309.2,
+B-W,2.730,0.004,eV,263.405,2021,10.1021/acs.jpca.1c02886,34003640,abstract,R2PI predissociation threshold,False,,389.4,436.2,411.5,449.4,
+B-Y,2.057,0.003,eV,198.4703,2021,10.1021/acs.jpca.1c02886,34003640,abstract,R2PI predissociation threshold,True,289.0,299.8,369.4,222.8,291.5,304.9
+B-Zr,2.573,0.005,eV,248.2568,2021,10.1021/acs.jpca.1c02886,34003640,abstract,R2PI predissociation threshold,False,,314.9,385.3,243.5,295.4,
+Br-Th,4.391,0.004,eV,423.6671,2025,10.1021/acs.jpca.5c04025,40813138,abstract,R2PI predissociation threshold,False,,408.1,475.9,329.3,407.3,
+Br-U,4.313,0.003,eV,416.1412,2025,10.1021/acs.jpca.5c04025,40813138,abstract,R2PI predissociation threshold,False,,345.5,408.9,344.1,361.3,
+C-C,602.804,0.029,kJ/mol,602.804,2021,10.1073/pnas.2113315118,34930845,full,VMI photodissociation,True,599.2,643.2,596.6,639.9,605.2,671.5
+C-Ce,4.893,0.003,eV,472.1027,2023,10.1021/acs.inorgchem.3c01042,37285469,abstract,R2PI predissociation threshold,True,453.5,493.2,524.7,277.2,467.0,502.9
+C-Co,3.899,0.013,eV,376.1963,2019,10.1063/1.5098330,31301702,abstract,R2PI predissociation threshold,False,,443.6,384.9,502.8,431.5,
+C-Fe,3.961,0.019,eV,382.1784,2017,10.1063/1.4979679,28411603,abstract,R2PI predissociation threshold,True,376.3,430.0,373.5,465.6,429.3,445.9
+C-Hf,4.426,0.003,eV,427.0441,2018,10.1063/1.5041422,30068153,abstract,R2PI predissociation threshold,True,540.0,502.1,528.0,445.0,544.7,469.6
+C-Ir,6.404,0.002,eV,617.8921,2025,10.1021/acs.jpca.5c04466,40920425,abstract,R3PI predissociation threshold,True,622.3,601.1,539.5,408.4,597.8,593.8
+C-La,4.718,0.004,eV,455.2178,2019,10.1063/1.5098330,31301702,abstract,R2PI predissociation threshold,True,463.0,466.0,528.0,264.6,465.0,474.8
+C-Lu,3.685,0.004,eV,355.5484,2023,10.1021/acs.inorgchem.3c01042,37285469,abstract,R2PI predissociation threshold,False,,389.7,447.8,451.3,526.3,
+C-Mo,5.136,0.005,eV,495.5487,2024,10.1063/5.0211422,38888373,abstract,R2PI predissociation threshold,True,482.0,495.1,475.4,381.0,501.6,496.5
+C-Nb,5.620,0.004,eV,542.2476,2018,10.1063/1.5041422,30068153,abstract,R2PI predissociation threshold,True,523.8,492.9,528.1,352.2,512.2,482.0
+C-Nd,3.596,0.003,eV,346.9613,2023,10.1021/acs.inorgchem.3c01042,37285469,abstract,R2PI predissociation threshold,False,,498.2,452.5,303.6,477.6,
+C-Ni,4.167,0.003,eV,402.0544,2017,10.1063/1.4979679,28411603,abstract,R2PI predissociation threshold,True,337.0,390.4,404.6,494.4,362.7,416.5
+C-Os,6.427,0.002,eV,620.1112,2025,10.1021/acs.jpca.5c04466,40920425,abstract,R3PI predissociation threshold,True,608.0,614.0,523.7,416.4,599.1,589.9
+C-Pr,4.052,0.003,eV,390.9586,2023,10.1021/acs.inorgchem.3c01042,37285469,abstract,R2PI predissociation threshold,False,,501.9,473.5,290.3,470.5,
+C-Pt,6.260,0.002,eV,603.9982,2025,10.1021/acs.jpca.5c04466,40920425,abstract,R3PI predissociation threshold,True,605.9,511.8,505.1,400.0,551.4,489.4
+C-Re,5.731,0.003,eV,552.9574,2025,10.1063/5.0302138,41251475,abstract,R2PI predissociation threshold,False,,551.7,512.0,424.1,583.0,
+C-Rh,6.007,0.002,eV,579.5874,2025,10.1021/acs.jpca.5c04466,40920425,abstract,R3PI predissociation threshold,True,579.9,520.0,489.4,475.4,543.8,511.3
+C-Ru,6.312,0.002,eV,609.0154,2025,10.1021/acs.jpca.5c04466,40920425,abstract,R3PI predissociation threshold,True,644.5,543.9,483.3,442.6,596.6,525.0
+C-Sc,3.042,0.010,eV,293.5084,2019,10.1063/1.5098330,31301702,abstract,R2PI predissociation threshold,True,444.0,368.6,454.3,304.8,428.0,358.2
+C-Ta,4.975,0.003,eV,480.0145,2018,10.1063/1.5041422,30068153,abstract,R2PI predissociation threshold,False,,565.0,558.4,438.4,556.3,
+C-Th,5.060,0.003,eV,488.2158,2018,10.1063/1.5041422,30068153,abstract,R2PI predissociation threshold,False,,477.7,587.8,275.2,486.3,
+C-Ti,3.857,0.004,eV,372.1439,2018,10.1063/1.5041422,30068153,abstract,R2PI predissociation threshold,True,423.0,410.7,441.5,333.6,432.4,411.1
+C-V,4.1086,0.0025,eV,396.4196,2016,10.1063/1.4953782,27334161,abstract,R2PI predissociation threshold,True,423.0,419.9,456.1,364.1,436.9,418.5
+C-W,5.289,0.008,eV,510.3109,2017,10.1021/acs.jpca.7b09704,29166017,abstract,R2PI predissociation threshold,False,,574.0,545.5,431.4,561.7,
+C-Y,3.420,0.003,eV,329.9798,2019,10.1063/1.5098330,31301702,abstract,R2PI predissociation threshold,True,418.0,421.0,478.6,298.7,435.6,421.4
+C-Zr,4.892,0.010,eV,472.0062,2018,10.1063/1.5041422,30068153,abstract,R2PI predissociation threshold,True,495.8,467.5,494.6,324.8,490.0,473.8
+Cl-Th,5.077,0.006,eV,489.856,2025,10.1021/acs.jpca.5c04025,40813138,abstract,R2PI predissociation threshold,False,,502.3,525.2,431.0,477.3,
+Cl-U,4.989,0.003,eV,481.3653,2025,10.1021/acs.jpca.5c04025,40813138,abstract,R2PI predissociation threshold,False,,436.7,458.2,419.0,443.1,
+Cl-W,3.818,0.006,eV,368.381,2017,10.1021/acs.jpca.7b09704,29166017,abstract,R2PI predissociation threshold,True,419.0,452.8,482.8,308.6,424.9,459.4
+Co-S,3.467,0.005,eV,334.5146,2020,10.1063/5.0011754,32610999,abstract,R2PI predissociation threshold,True,327.1,328.7,339.8,400.0,329.8,331.3
+Co-Se,2.971,0.006,eV,286.6579,2020,10.1063/5.0003136,32241137,abstract,R2PI predissociation threshold,False,,279.4,274.8,358.2,275.9,
+Co-Si,2.862,0.003,eV,276.141,2018,10.1063/1.5050934,30409013,abstract,R2PI predissociation threshold,True,271.1,315.6,270.2,411.5,287.3,324.9
+Cr-Cr,1.58,0.12,eV,152.4468,2026,10.1063/5.0346106,42578633,abstract,derived: Cr2+ photodissociation VMI plus ionization energies,True,150.5,190.6,177.3,213.4,159.6,211.5
+Cr-N,3.941,0.022,eV,380.2487,2023,10.1021/acs.jpclett.3c01712,37565700,abstract,R2PI threshold at excited separated-atom limit,True,373.4,407.5,365.7,507.6,403.5,414.3
+Cr-O,4.649,0.005,eV,448.5603,2020,10.1063/5.0021052,32828096,abstract,R2PI predissociation threshold,True,424.5,522.1,436.1,552.4,434.4,533.0
+Cr-W,2.867,0.001,eV,276.6234,2016,10.1063/1.4952453,27276956,abstract,R2PI predissociation threshold,False,,312.2,335.8,288.6,362.5,
+Cs-Li,5783.495,0.005,cm-1,69.186,2009,10.1063/1.3180820,19673559,abstract,photoassociation plus B-X spectroscopy,True,72.9,71.1,152.2,103.2,75.8,68.4
+Cs-Na,147044.63,0.11,GHz,58.6754,2021,10.1103/PhysRevLett.126.123402,33834818,abstract,two-photon spectroscopy of Feshbach molecules,True,63.2,57.2,134.5,99.6,61.7,60.0
+Cs-Rb,3811.576,0.001,cm-1,45.5966,2014,10.1103/PhysRevLett.113.255301,25554891,abstract,STIRAP spectroscopy of ultracold molecules,True,49.6,48.3,141.5,93.2,47.3,67.8
+Cu-Cu,1.886,0.026,eV,181.9713,2014,10.1039/c3cp53214c,24072103,abstract,derived: Cu2+ VMI plus ionization energies,True,195.9,240.8,163.8,352.2,195.1,277.7
+Cu-O,3.041,0.030,eV,293.4119,2014,10.1039/c3cp53214c,24072103,abstract,VMI photodissociation,True,269.2,289.2,429.3,461.4,290.5,292.6
+Cu-Sb,186.7,5.1,kJ/mol,186.7,2014,10.1063/1.4864116,24527913,abstract,Knudsen effusion MS equilibria,False,,176.1,208.3,338.0,196.9,
+Dy-S,4.298,0.003,eV,414.694,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,414.0,468.8,369.1,391.5,417.4,482.9
+Dy-Se,3.602,0.003,eV,347.5402,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,322.0,349.3,304.1,332.4,326.0,354.9
+Er-S,4.262,0.003,eV,411.2205,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,418.0,395.6,388.7,379.3,418.6,378.1
+Er-Se,3.587,0.003,eV,346.0929,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,326.0,296.6,323.7,327.0,327.6,290.4
+Eu-O,4.922,0.003,eV,474.9008,2021,10.1063/5.0068543,34654298,abstract,R2PI predissociation threshold,True,463.1,536.1,464.0,539.8,519.1,577.5
+Eu-S,3.811,0.008,eV,367.7056,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,358.0,396.4,369.7,407.0,382.6,430.6
+Eu-Se,3.319,0.003,eV,320.2348,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,297.2,348.0,304.8,313.6,342.7,401.4
+F-F,12939.95,0.40,cm-1,154.7962,2024,10.1021/acs.jpclett.4c03256,39680689,abstract,VUV predissociation and threshold fragment yield,True,154.6,138.3,638.2,331.5,169.8,116.4
+Fe-Fe,0.93,0.01,eV,89.7314,2023,10.1063/5.0155548,37428057,abstract,derived: Fe2+ photodissociation plus ionization energies,True,102.3,98.8,150.5,308.2,110.0,105.7
+Fe-S,3.240,0.003,eV,312.6125,2017,10.1063/1.4979679,28411603,abstract,R2PI predissociation threshold,True,319.4,321.1,328.4,410.6,319.9,320.4
+Fe-Se,2.739,0.006,eV,264.2733,2017,10.1063/1.4979679,28411603,abstract,R2PI predissociation threshold,False,,263.1,263.4,362.4,252.2,
+Fe-Si,2.402,0.003,eV,231.7578,2018,10.1063/1.5050934,30409013,abstract,R2PI predissociation threshold,True,293.3,293.4,258.9,379.3,301.3,293.0
+Gd-S,5.282,0.005,eV,509.6355,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,518.1,465.4,444.3,402.2,485.6,455.4
+Gd-Se,4.606,0.003,eV,444.4114,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,425.5,380.9,379.3,326.5,398.4,356.2
+He-He,151.9,13.3,neV,0.0,2016,10.1073/pnas.1610688113,27930299,abstract,Coulomb explosion imaging,False,,272.5,184.5,91.6,29.9,
+Hf-N,5.374,0.004,eV,518.5122,2023,10.1063/5.0141182,36859107,abstract,R2PI predissociation threshold,True,535.0,569.7,506.8,453.6,549.6,582.8
+Hf-S,5.978,0.002,eV,576.7893,2025,10.1021/acs.jpca.5c05402,40998415,abstract,R3PI predissociation remeasurement,False,,552.2,482.9,350.8,491.4,
+Hf-Se,5.154,0.004,eV,497.2854,2016,10.1063/1.4968601,28799363,abstract,R2PI predissociation threshold,False,,433.7,417.9,311.7,369.7,
+Hf-Si,2.871,0.003,eV,277.0094,2017,10.1063/1.4986213,28863527,abstract,R2PI predissociation threshold,False,,360.8,413.4,359.3,375.6,
+Ho-S,4.251,0.003,eV,410.1591,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,422.6,434.5,374.1,385.6,416.8,432.6
+Ho-Se,3.562,0.003,eV,343.6808,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,329.0,320.4,309.1,329.9,322.5,318.8
+I-Th,3.537,0.008,eV,341.2686,2025,10.1021/acs.jpca.5c04025,40813138,abstract,R2PI predissociation threshold,False,,326.9,427.9,285.5,341.1,
+I-U,3.449,0.008,eV,332.7779,2025,10.1021/acs.jpca.5c04025,40813138,abstract,R2PI predissociation threshold,False,,273.1,361.0,299.3,323.1,
+Ir-N,5.115,0.004,eV,493.5225,2023,10.1063/5.0141182,36859107,abstract,R2PI predissociation threshold,False,,484.0,518.3,402.7,521.5,
+Ir-S,4.110,0.003,eV,396.5547,2020,10.1063/5.0011754,32610999,abstract,R2PI predissociation threshold,False,,409.3,494.4,307.0,407.7,
+Ir-Se,3.591,0.003,eV,346.4788,2020,10.1063/5.0003136,32241137,abstract,R2PI predissociation threshold,False,,330.0,429.4,284.7,349.4,
+Ir-Si,4.952,0.003,eV,477.7954,2018,10.1063/1.5050934,30409013,abstract,R2PI predissociation threshold,True,459.3,493.9,424.8,337.0,454.1,499.5
+La-Si,2.891,0.005,eV,278.9391,2019,10.1063/1.5098330,31301702,abstract,R2PI predissociation threshold,False,,334.7,413.3,210.3,308.2,
+Lu-S,5.189,0.003,eV,500.6624,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,500.8,463.8,402.7,358.4,473.5,442.9
+Lu-Se,4.599,0.006,eV,443.736,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,413.9,386.3,337.7,316.1,375.0,431.2
+Mo-N,5.220,0.004,eV,503.6534,2023,10.1063/5.0141182,36859107,abstract,R2PI predissociation threshold,False,,484.8,454.2,490.1,498.1,
+Mo-O,5.414,0.019,eV,522.3716,2020,10.1063/5.0021052,32828096,abstract,R2PI predissociation threshold,True,482.4,585.1,524.5,535.6,504.7,596.8
+Mo-S,3.932,0.004,eV,379.3803,2022,10.1021/acs.jpca.1c10672,35147425,abstract,R2PI predissociation threshold (quote joins two sentences),False,,440.6,430.2,409.9,400.2,
+N-N,78688,3,cm-1,941.3175,2025,10.1016/j.fmre.2022.08.003,40166117,full,VUV VMI threshold; 14N2,True,941.6,803.5,554.2,605.7,901.3,716.5
+N-O,52396.92,0.20,cm-1,626.8064,2026,10.1021/acs.jpclett.6c00350,41838844,abstract,state-to-state threshold fragment yield,True,626.8,695.0,624.5,562.8,697.6,731.5
+N-Os,5.732,0.003,eV,553.0539,2023,10.1063/5.0141182,36859107,abstract,R2PI predissociation threshold,False,,539.8,502.5,413.6,572.4,
+N-Re,45575,75,cm-1,545.1981,2026,10.1063/5.0353710,42803473,abstract,R2PI threshold value reassessed with thermochemical cycle,False,,528.3,490.7,424.1,573.5,
+N-Rh,3.659,0.032,eV,353.0398,2023,10.1063/5.0141182,36859107,abstract,R2PI predissociation threshold,False,,410.1,468.2,487.4,504.2,
+N-Ru,4.905,0.003,eV,473.2606,2023,10.1063/5.0141182,36859107,abstract,R2PI predissociation threshold,False,,461.4,462.1,501.2,568.0,
+N-Sc,3.905,0.029,eV,376.7752,2023,10.1063/5.0141182,36859107,abstract,R2PI predissociation threshold,True,464.0,406.4,433.1,399.1,464.1,381.9
+N-Ti,5.000,0.019,eV,482.4267,2023,10.1063/5.0141182,36859107,abstract,R2PI predissociation threshold,True,472.8,459.9,420.2,433.6,474.1,448.4
+N-V,4.9968,0.0020,eV,482.1179,2016,10.1063/1.4953782,27334161,abstract,R2PI predissociation threshold,True,473.7,460.1,434.9,469.7,479.1,455.4
+N-Y,4.125,0.024,eV,398.002,2023,10.1063/5.0141182,36859107,abstract,R2PI predissociation threshold,True,477.0,471.4,457.4,391.8,484.5,478.5
+Nb-S,5.572,0.003,eV,537.6163,2020,10.1063/5.0009132,33687227,abstract,R2PI predissociation threshold,False,,498.4,483.0,417.4,496.8,
+Nb-Se,4.834,0.003,eV,466.4101,2016,10.1063/1.4968601,28799363,abstract,R2PI predissociation threshold,False,,386.7,418.0,321.8,366.8,
+Nb-Si,3.080,0.003,eV,297.1748,2017,10.1063/1.4986213,28863527,abstract,R2PI predissociation threshold,False,,367.3,413.4,281.1,325.0,
+Nd-S,4.820,0.003,eV,465.0593,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,468.0,478.5,407.3,380.8,470.0,473.8
+Nd-Se,4.099,0.003,eV,395.4934,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,379.2,364.5,342.3,277.0,374.0,363.9
+Ni-S,3.651,0.003,eV,352.2679,2017,10.1063/1.4979679,28411603,abstract,R2PI predissociation threshold,True,340.6,305.9,359.5,387.8,337.9,308.7
+Ni-Se,3.218,0.003,eV,310.4898,2017,10.1063/1.4979679,28411603,abstract,R2PI predissociation threshold,False,,282.1,294.5,352.2,296.0,
+Ni-Si,3.324,0.003,eV,320.7172,2018,10.1063/1.5050934,30409013,abstract,R2PI predissociation threshold,True,314.5,285.4,289.9,408.1,303.7,281.9
+O-O,41269.19,0.10,cm-1,493.6891,2024,10.1063/5.0207288,38647301,abstract,XUV threshold fragment yield,True,493.6,534.9,694.8,502.8,512.6,548.6
+O-Re,5.510,0.003,eV,531.6342,2025,10.1063/5.0302138,41251475,abstract,R2PI predissociation threshold,True,627.0,579.2,561.1,407.0,623.6,513.4
+O-Rh,4.121,0.003,eV,397.6161,2020,10.1063/5.0021052,32828096,abstract,R2PI predissociation threshold,True,405.2,457.3,538.5,482.3,428.8,469.5
+O-Ru,4.863,0.003,eV,469.2082,2020,10.1063/5.0021052,32828096,abstract,R2PI predissociation threshold,True,511.4,509.8,532.4,501.4,495.5,510.8
+O-Sm,5.83,0.07,eV,562.5095,2015,10.1063/1.4916396,25854243,abstract,derived: evaluated ion thermochemistry plus ionization energies,True,569.3,555.5,468.0,548.5,570.0,545.6
+O-Ti,6.824,0.010,eV,658.4159,2023,10.1063/5.0146365,37061488,abstract,derived: storage-ring dissociative recombination imaging plus ionization energies,True,662.9,666.2,490.6,550.6,663.1,656.1
+O-Tm,5.242,0.006,eV,505.7761,2021,10.1063/5.0068543,34654298,abstract,R2PI predissociation threshold,True,555.8,499.3,452.2,479.8,555.8,474.9
+O-V,6.545,0.002,eV,631.4965,2020,10.1063/5.0014006,32668947,abstract,R3PI predissociation threshold,True,618.5,621.4,505.2,565.5,625.2,614.8
+O-Yb,4.083,0.003,eV,393.9496,2021,10.1063/5.0068543,34654298,abstract,R2PI predissociation threshold,True,387.7,394.3,405.9,468.6,437.1,402.2
+Os-S,4.277,0.003,eV,412.6678,2020,10.1063/5.0011754,32610999,abstract,R2PI predissociation threshold,False,,444.6,478.6,316.5,413.1,
+Os-Se,3.613,0.003,eV,348.6015,2020,10.1063/5.0003136,32241137,abstract,R2PI predissociation threshold,False,,353.6,413.6,290.8,359.9,
+Os-Si,4.516,0.003,eV,435.7278,2018,10.1063/1.5050934,30409013,abstract,R2PI predissociation threshold,False,,484.6,409.0,342.2,446.1,
+Pr-S,5.230,0.003,eV,504.6183,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,502.7,529.8,428.4,365.9,503.0,535.5
+Pr-Se,4.496,0.003,eV,433.7981,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,446.4,402.8,363.4,265.5,422.2,408.1
+Pt-S,4.144,0.008,eV,399.8352,2020,10.1063/5.0011754,32610999,abstract,R2PI predissociation threshold,False,,340.7,460.0,297.2,414.8,
+Pt-Se,3.790,0.031,eV,365.6794,2020,10.1063/5.0003136,32241137,abstract,R2PI predissociation threshold,False,,291.0,395.0,278.2,329.6,
+Pt-Si,5.325,0.009,eV,513.7844,2018,10.1063/1.5050934,30409013,abstract,R2PI predissociation threshold,True,496.9,433.3,390.4,331.5,466.6,420.9
+Re-S,3.947,0.003,eV,380.8276,2025,10.1063/5.0302138,41251475,abstract,R2PI predissociation threshold,False,,437.7,466.8,325.6,396.4,
+Rh-S,3.611,0.003,eV,348.4085,2020,10.1063/5.0011754,32610999,abstract,R2PI predissociation threshold,False,,362.7,444.2,379.5,342.7,
+Rh-Se,3.039,0.009,eV,293.2189,2020,10.1063/5.0003136,32241137,abstract,R2PI predissociation threshold,False,,291.2,379.3,335.3,270.8,
+Rh-Si,4.169,0.003,eV,402.2473,2018,10.1063/1.5050934,30409013,abstract,R2PI predissociation threshold,True,390.8,404.7,374.7,384.0,376.0,404.0
+Ru-S,4.071,0.008,eV,392.7918,2020,10.1063/5.0011754,32610999,abstract,R2PI predissociation threshold,False,,392.8,438.2,391.0,348.4,
+Ru-Se,3.482,0.003,eV,335.9619,2020,10.1063/5.0003136,32241137,abstract,R2PI predissociation threshold,False,,309.0,373.2,340.7,254.4,
+Ru-Si,4.132,0.003,eV,398.6774,2018,10.1063/1.5050934,30409013,abstract,R2PI predissociation threshold,True,393.7,423.7,368.6,356.3,386.0,427.1
+S-S,35636.9,2.5,cm-1,426.312,2009,10.1021/jp905104u,19754091,abstract,VMI; reinterpreted predissociation onset (quote joins two sentences),True,421.6,423.3,506.4,365.8,414.2,424.2
+S-Sc,4.852,0.010,eV,468.1468,2020,10.1063/5.0009132,33687227,abstract,R2PI predissociation threshold,True,474.7,444.0,409.2,384.8,449.0,412.9
+S-Sm,4.011,0.017,eV,387.0027,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,389.0,400.8,373.8,411.5,398.1,403.7
+S-Ta,5.542,0.003,eV,534.7217,2020,10.1063/5.0009132,33687227,abstract,R2PI predissociation threshold,True,669.5,567.2,513.2,342.7,598.6,539.9
+S-Tb,5.292,0.003,eV,510.6004,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,515.0,485.9,426.5,397.0,494.0,477.9
+S-Ti,4.690,0.004,eV,452.5162,2020,10.1063/5.0009132,33687227,abstract,R2PI predissociation threshold,True,458.3,475.0,396.3,417.4,461.7,491.0
+S-V,4.5353,0.0025,eV,437.5899,2016,10.1063/1.4953782,27334161,abstract,R2PI predissociation threshold,True,445.8,450.0,411.0,432.2,445.7,451.7
+S-W,4.935,0.003,eV,476.1551,2017,10.1021/acs.jpca.7b09704,29166017,abstract,R2PI predissociation threshold,False,,515.2,500.3,334.4,438.8,
+S-Y,5.391,0.003,eV,520.1524,2020,10.1063/5.0009132,33687227,abstract,R2PI predissociation threshold,True,525.8,493.8,433.5,376.4,522.2,491.8
+S-Zr,5.660,0.004,eV,546.107,2020,10.1063/5.0009132,33687227,abstract,R2PI predissociation threshold,True,572.0,518.1,449.4,405.5,546.7,507.5
+Sc-Se,4.152,0.003,eV,400.6071,2020,10.1063/5.0003136,32241137,abstract,R2PI predissociation threshold,True,382.1,384.5,344.2,282.0,388.0,388.5
+Sc-Si,2.015,0.003,eV,194.4179,2019,10.1063/1.5098330,31301702,abstract,R2PI predissociation threshold,True,227.2,247.7,339.6,243.9,236.1,252.1
+Se-Sm,3.495,0.017,eV,337.2162,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,331.0,335.7,308.8,301.0,331.1,335.1
+Se-Ta,4.705,0.003,eV,453.9635,2016,10.1063/1.4968601,28799363,abstract,R2PI predissociation threshold,False,,439.7,448.3,307.0,371.1,
+Se-Tb,4.600,0.006,eV,443.8325,2021,10.1063/5.0042695,33810674,abstract,R2PI predissociation threshold,True,423.0,375.9,361.5,334.6,400.8,369.2
+Se-Ti,3.998,0.006,eV,385.7484,2016,10.1063/1.4968601,28799363,abstract,R2PI predissociation threshold,True,381.0,387.2,331.4,308.2,377.5,388.1
+Se-U,4.609,0.009,eV,444.7009,2024,10.1063/5.0220813,39041877,abstract,R2PI predissociation threshold,False,,384.6,410.7,272.8,387.1,
+Se-V,3.884,0.003,eV,374.749,2016,10.1063/1.4968601,28799363,abstract,R2PI predissociation threshold,True,341.6,360.0,346.0,336.2,358.3,362.1
+Se-W,4.333,0.006,eV,418.0709,2017,10.1021/acs.jpca.7b09704,29166017,abstract,R2PI predissociation threshold,False,,406.3,435.4,302.0,389.9,
+Se-Y,4.723,0.003,eV,455.7002,2020,10.1063/5.0003136,32241137,abstract,R2PI predissociation threshold,True,433.2,422.1,368.5,274.4,423.1,423.3
+Se-Zr,4.902,0.003,eV,472.9711,2016,10.1063/1.4968601,28799363,abstract,R2PI predissociation threshold,False,,413.0,384.4,297.4,389.4,
+Si-Ta,2.999,0.003,eV,289.3595,2017,10.1063/1.4986213,28863527,abstract,R2PI predissociation threshold,False,,414.4,443.7,355.6,455.4,
+Si-Th,3.146,0.004,eV,303.5429,2026,10.1021/acs.jpca.6c00628,41950428,abstract,R2PI predissociation threshold,False,,331.2,473.2,218.1,336.1,
+Si-Ti,2.201,0.003,eV,212.3642,2017,10.1063/1.4986213,28863527,abstract,R2PI predissociation threshold,False,,281.6,326.8,267.6,258.0,
+Si-V,2.234,0.003,eV,215.5482,2017,10.1063/1.4986213,28863527,abstract,R2PI predissociation threshold,False,,290.2,341.4,293.0,266.9,
+Si-W,3.103,0.010,eV,299.394,2017,10.1021/acs.jpca.7b09704,29166017,abstract,R2PI predissociation threshold,False,,426.6,430.8,351.5,391.9,
+Si-Y,2.450,0.002,eV,236.3891,2019,10.1063/1.5098330,31301702,abstract,R2PI predissociation threshold,True,258.0,297.4,364.0,237.8,262.4,308.7
+Si-Zr,2.950,0.003,eV,284.6317,2017,10.1063/1.4986213,28863527,abstract,R2PI predissociation threshold,False,,337.8,379.9,258.8,289.8,
+Th-Th,2.857,0.007,eV,275.6586,2026,10.1021/jacs.6c13640,42714520,abstract,R2PI predissociation threshold,False,,194.0,579.0,101.4,283.2,

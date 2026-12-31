@@ -1,0 +1,70 @@
+{
+ "start_cv_mae": 42.54439838218971,
+ "widths_log": [
+  {
+   "feature": "level",
+   "multiplier": 2.0,
+   "cv_mae": 41.66924390052024
+  },
+  {
+   "feature": "fill",
+   "multiplier": 1.0,
+   "cv_mae": 41.66924390052024
+  },
+  {
+   "feature": "pull",
+   "multiplier": 1.0,
+   "cv_mae": 41.66924390052024
+  },
+  {
+   "feature": "bindex",
+   "multiplier": 2.0,
+   "cv_mae": 40.656377207327445
+  },
+  {
+   "feature": "bfill",
+   "multiplier": 1.0,
+   "cv_mae": 40.656377207327445
+  },
+  {
+   "feature": "cap",
+   "multiplier": 1.0,
+   "cv_mae": 40.656377207327445
+  },
+  {
+   "feature": "outer",
+   "multiplier": 1.0,
+   "cv_mae": 40.656377207327445
+  },
+  {
+   "feature": "end",
+   "multiplier": 2.0,
+   "cv_mae": 39.87877293652148
+  }
+ ],
+ "widths_cv_mae": 39.20636558521146,
+ "prior_cv_mae": {
+  "D10": 41.07399309151113,
+  "DEPTH": 40.02492884563571
+ },
+ "kept": [
+  "e per-feature widths"
+ ],
+ "final_setting": {
+  "width": 0.75,
+  "ridge": 0.003,
+  "single": 0.0,
+  "shape": "gauss",
+  "mult": [
+   2.0,
+   1.0,
+   1.0,
+   2.0,
+   1.0,
+   1.0,
+   1.0,
+   2.0
+  ]
+ },
+ "cv_mae": 39.20636558521146
+}

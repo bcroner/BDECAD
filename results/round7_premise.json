@@ -1,0 +1,59 @@
+{
+ "summary": {
+  "smoother, current order": {
+   "mean miss": 41.257224032703895,
+   "lowest split": 40.7740603167683,
+   "highest split": 41.70761195386662
+  },
+  "smoother, mass order": {
+   "mean miss": 53.38326843479522,
+   "lowest split": 52.565187070215124,
+   "highest split": 54.222170349443495
+  },
+  "smoother, mass numbers": {
+   "mean miss": 62.290722174202685,
+   "lowest split": 61.398245411970066,
+   "highest split": 63.46475424605845
+  },
+  "smoother, plus age stand-in": {
+   "mean miss": 43.894007861250195,
+   "lowest split": 42.73340491935665,
+   "highest split": 44.50429054662847
+  },
+  "D10, current order": {
+   "mean miss": 88.30979255314027,
+   "lowest split": 88.22170694685123,
+   "highest split": 88.51200115173228
+  },
+  "D10, mass order": {
+   "mean miss": 97.00428961049903,
+   "lowest split": 96.85429205566957,
+   "highest split": 97.18606077804162
+  },
+  "D10, mass numbers": {
+   "mean miss": 126.42221582913494,
+   "lowest split": 126.2145725989834,
+   "highest split": 126.55857682261252
+  }
+ },
+ "lad_rank": [
+  0,
+  2,
+  10,
+  19,
+  36,
+  54,
+  86,
+  118
+ ],
+ "lad_num": [
+  0,
+  4,
+  20,
+  40,
+  84,
+  132,
+  222,
+  294
+ ]
+}

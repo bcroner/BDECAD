@@ -6,6 +6,31 @@
 
 ---
 
+## Best fit so far: diatomic bond energies (31 December 2026)
+
+**Author's note:** This is the best fit I could find, but I feel that it is most likely that we are working with mostly falsified data.
+
+That is the author's view. The tests in this repository did not check for falsified data, and none of them showed it.
+
+**The model** is a similarity smoother. It predicts the bond energy of a two-atom molecule without hydrogen from measured molecules whose atoms sit at similar places on the author's age ladder. It is fitted on 892 molecules: the Huber-Herzberg and Luo compilations, plus newer values found through PubMed, mostly read from abstracts (DOIs in [`data/newer_D0_pubmed.csv`](data/newer_D0_pubmed.csv)).
+
+| Tested on | Average miss (kJ/mol) |
+|---|---|
+| 78 molecules in neither compilation, predicted before they were looked up | 49 |
+| 140 molecules held back from the fit | 39 (the version picked in advance: 42) |
+| 185 newer measurements, with whole papers held out | 38 |
+| Target | 23 or less: **not met** |
+
+The first two rows were scored before the newer values were added to the fit.
+
+- The ladder positions it uses are the numbers chemists call atomic numbers, so these tests cannot tell it apart from the ordinary periodic table.
+- For comparison, the D10 rule (labelled validated in the C++ code in `include/`) misses by 85 on the 140 held-back molecules.
+- Its predictions for all 4,186 pairs are in [`results/predictions_all_pairs_updated.csv`](results/predictions_all_pairs_updated.csv). 38 come out below zero, which is impossible. None is precise enough for engineering or safety work.
+- Every test, passed or failed: [`results/REPORT.md`](results/REPORT.md) and [`LESSONS.md`](LESSONS.md). The step-by-step history is on the branch `reset-2026-12-31`.
+- To rebuild the predictions: `pip install numpy pandas scipy scikit-learn`, then `python experiments/reset_round8.py`.
+
+---
+
 ## Integrated Scientific Tracks (`include/`)
 
 1. **Track 1 — Mathematics (`include/cad_ddg_math.hpp`):**
@@ -39,6 +64,10 @@ cmake --build . -j
 
 ---
 
+## **A gift to society: no patents, no private enclosure**
+
+**The author has disposed of all pending patent rights on this work. It is a gift to the public. No one may patent it, and no one may take it private. Anyone who uses, changes or runs it as a network service must share their source under the same license (AGPL-3.0-or-later), so it stays open and cannot be enclosed as a company's own.**
+
 ## License
 
-Licensed under the **AGPL-3.0 License** — see `LICENSE` for details.
+Licensed under the **GNU AGPL, version 3 or later** — see `LICENSE` for details.

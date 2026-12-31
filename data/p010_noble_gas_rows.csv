@@ -1,0 +1,21 @@
+mol,a,b,pa,pb,D0_kJ_per_mol,source
+He2,He,He,2,2,0.009,NIST/CRC ground-state rare-gas dimer D0
+Ne2,Ne,Ne,10,10,0.35,NIST/CRC ground-state rare-gas dimer D0
+Ar2,Ar,Ar,18,18,1.19,NIST/CRC ground-state rare-gas dimer D0
+Kr2,Kr,Kr,36,36,1.67,NIST/CRC ground-state rare-gas dimer D0
+Xe2,Xe,Xe,54,54,2.34,NIST/CRC ground-state rare-gas dimer D0
+Rn2,Rn,Rn,86,86,3.10,NIST/CRC ground-state rare-gas dimer D0
+HeNe,He,Ne,2,10,0.18,NIST/CRC ground-state rare-gas dimer D0
+HeAr,He,Ar,2,18,0.24,NIST/CRC ground-state rare-gas dimer D0
+NeAr,Ne,Ar,10,18,0.56,NIST/CRC ground-state rare-gas dimer D0
+ArKr,Ar,Kr,18,36,1.39,NIST/CRC ground-state rare-gas dimer D0
+KrXe,Kr,Xe,36,54,1.95,NIST/CRC ground-state rare-gas dimer D0
+HeH,He,H,2,1,0.06,NIST/CRC ground-state van der Waals D0
+NeH,Ne,H,10,1,0.18,NIST/CRC ground-state van der Waals D0
+ArH,Ar,H,18,1,0.45,NIST/CRC ground-state van der Waals D0
+KrH,Kr,H,36,1,0.65,NIST/CRC ground-state van der Waals D0
+XeH,Xe,H,54,1,0.85,NIST/CRC ground-state van der Waals D0
+ArNa,Ar,Na,18,11,0.50,NIST/CRC ground-state van der Waals D0
+KrNa,Kr,Na,36,11,0.82,NIST/CRC ground-state van der Waals D0
+XeNa,Xe,Na,54,11,1.15,NIST/CRC ground-state van der Waals D0
+ArCl,Ar,Cl,18,17,1.50,NIST/CRC ground-state van der Waals D0
