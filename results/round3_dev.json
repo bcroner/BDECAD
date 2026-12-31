@@ -1,0 +1,50 @@
+{
+ "log": [
+  {
+   "guess": "a grids",
+   "cv_mae": 42.54439838218971,
+   "setting": {
+    "width": 0.75,
+    "ridge": 0.01,
+    "single": 0.0,
+    "shape": "gauss"
+   },
+   "kept": true
+  },
+  {
+   "guess": "b single-species",
+   "cv_mae": 42.5290227347916,
+   "setting": {
+    "width": 0.75,
+    "ridge": 0.01,
+    "single": 0.1,
+    "shape": "gauss"
+   },
+   "kept": false
+  },
+  {
+   "guess": "c exponential",
+   "cv_mae": 46.274133857811016,
+   "setting": {
+    "width": 2.0,
+    "ridge": 0.003,
+    "single": 0.0,
+    "shape": "exp"
+   },
+   "kept": false
+  },
+  {
+   "guess": "d average with forest",
+   "cv_mae": 51.27371180117296,
+   "kept": false
+  }
+ ],
+ "final_setting": {
+  "width": 0.75,
+  "ridge": 0.01,
+  "single": 0.0,
+  "shape": "gauss"
+ },
+ "average_with_forest": false,
+ "cv_mae": 42.54439838218971
+}
