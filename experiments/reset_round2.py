@@ -6,10 +6,12 @@ usage: python experiments/reset_round2.py dev
        python experiments/reset_round2.py final luo_rows.csv      (run once; also runs round 1 final)
 """
 import json
+import pathlib
 import sys
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import reset_round1 as R
 
 SPECIES = ["level", "fill", "pull", "bindex", "bfill", "cap", "outer", "end"]
